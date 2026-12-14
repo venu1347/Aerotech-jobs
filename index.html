@@ -1179,65 +1179,171 @@
     }
   }
 
+  async function deleteItem(collectionName, docId) {
+    if (!confirm("Are you sure you want to delete this entry?")) return;
+    try {
+      await deleteDoc(doc(db, collectionName, docId));
+      loadAllData();
+    } catch (err) {
+      alert(`Delete failed: ${err.message}`);
+    }
+  }
+
+  function renderJobs() {
+    const jobsList = document.getElementById("jobsList");
+    const jobCountLabel = document.getElementById("jobCountLabel");
+    const selectedOption = document.getElementById("jobDisplayFilter").value;
+    jobsList.innerHTML = "";
+
+    const sourceJobs = cachedJobs.length > 0 ? cachedJobs : sampleJobs;
+
+    const filtered = sourceJobs.filter((j) => {
+      const matchCat = selectedCategory === "ALL" || (j.category || "") === selectedCategory;
+      const matchOpt = selectedOption === "ALL" || (j.displayOption || "Standard Vacancy") === selectedOption;
+      return matchCat && matchOpt;
+    });
+
+    jobCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "Vacancy" : "Vacancies"}`;
+
+    if (filtered.length === 0) {
+      jobsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No vacancies match the selected filter.</div>`;
+      return;
+    }
+
+    filtered.forEach((j) => {
+      const optionLabel = j.displayOption || "Standard Vacancy";
+      const card = document.createElement("div");
+      card.className = "card";
+      if (optionLabel === "Urgent Hiring") card.classList.add("urgent-card");
+      if (optionLabel === "Featured Vacancy") card.classList.add("featured-card");
+
+      const optBadgeClass =
+        optionLabel === "Urgent Hiring" ? "tag tag-urgent" :
+        optionLabel === "Featured Vacancy" ? "tag tag-featured" : "tag";
+
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="company-name">${escapeHTML(j.company)}</span>
+            <div>
+              <span class="${optBadgeClass}">${escapeHTML(optionLabel)}</span>
+              ${j.category ? `<span class="tag">${escapeHTML(j.category)}</span>` : ""}
+            </div>
+          </div>
+          <h3 class="job-title">${escapeHTML(j.title)}</h3>
+          <div class="job-details">
+            <p><strong>Location:</strong> ${escapeHTML(j.location)}</p>
+            <p>${escapeHTML(j.details)}</p>
+          </div>
+        </div>
+        <div class="contact-box" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <div>
+            <strong>Posted By:</strong> <span style="color: var(--sky-dark); font-weight: 600;">${escapeHTML(j.ownerEmail || "Employer")}</span>
+          </div>
+          ${j.id ? `<button type="button" class="btn btn-logout del-job-btn" style="padding:0.28rem 0.6rem; font-size:0.78rem;">Delete</button>` : ""}
+        </div>
+      `;
+
+      if (j.id) {
+        card.querySelector(".del-job-btn").addEventListener("click", () => {
+          deleteItem("job_requests", j.id);
+        });
+      }
+
+      jobsList.appendChild(card);
+    });
+  }
+
+  function renderAds() {
+    const adsList = document.getElementById("adsList");
+    const selectedOption = document.getElementById("adFilter").value;
+    adsList.innerHTML = "";
+
+    const sourceAds = cachedAds.length > 0 ? cachedAds : sampleAds;
+
+    const filtered = sourceAds.filter((a) => {
+      if (selectedOption === "ALL") return true;
+      return (a.placement || "Featured Ad") === selectedOption;
+    });
+
+    if (filtered.length === 0) {
+      adsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No ads match this placement filter.</div>`;
+      return;
+    }
+
+    filtered.forEach((a) => {
+      const div = document.createElement("div");
+      div.className = "ad-card";
+      const placementLabel = a.placement || "Featured Ad";
+      const safeImg = a.imageUrl && a.imageUrl.startsWith("http")
+        ? `<img src="${escapeHTML(a.imageUrl)}" alt="${escapeHTML(a.brand)}" onerror="this.style.display='none'" />`
+        : "";
+
+      div.innerHTML = `
+        <div>
+          ${safeImg}
+          <span class="ad-badge">${escapeHTML(placementLabel)}</span>
+          <strong style="display:block; color: var(--gold-text); text-transform: uppercase; font-size: 0.88rem;">${escapeHTML(a.brand)}</strong>
+          <h3 style="color: var(--text-dark); margin: 0.25rem 0 0.5rem;">${escapeHTML(a.headline)}</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.85rem;">${escapeHTML(a.description)}</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="tag" style="background: #fef3c7; color: var(--gold-text);">Posted by: ${escapeHTML(a.ownerEmail || "Advertiser")}</span>
+          ${a.id ? `<button type="button" class="btn btn-logout del-ad-btn" style="padding:0.28rem 0.6rem; font-size:0.78rem;">Delete</button>` : ""}
+        </div>
+      `;
+
+      if (a.id) {
+        div.querySelector(".del-ad-btn").addEventListener("click", () => {
+          deleteItem("ads_promotions", a.id);
+        });
+      }
+
+      adsList.appendChild(div);
+    });
+  }
+
+  function renderCVs() {
+    const cvsList = document.getElementById("cvsList");
+    const cvCountLabel = document.getElementById("cvCountLabel");
+    cvsList.innerHTML = "";
+
+    cvCountLabel.textContent = `${cachedCVs.length} Cloud ${cachedCVs.length === 1 ? "Profile" : "Profiles"} Available`;
+
+    if (cachedCVs.length === 0) {
+      cvsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No technician CVs submitted yet. Be the first to publish your profile above!</div>`;
+      return;
+    }
+
+    cachedCVs.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "cv-card";
+      div.innerHTML = `
+        <strong style="color: var(--sky-dark); font-size: 1.08rem;">${escapeHTML(c.name)}</strong>
+        <div style="font-size: 0.86rem; font-weight: 700; color: var(--sky-primary); margin: 3px 0;">${escapeHTML(c.trade)}</div>
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">${escapeHTML(c.experience)}</div>
+        ${c.contact ? `<div style="font-size: 0.86rem; margin-bottom: 6px;"><strong>Contact:</strong> ${escapeHTML(c.contact)}</div>` : ""}
+        ${c.fileName ? `<div style="font-size: 0.82rem; color: var(--sky-dark); margin-bottom: 6px;">📎 Resume Attached: ${escapeHTML(c.fileName)}</div>` : ""}
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">
+          <span class="tag">Account: ${escapeHTML(c.ownerEmail || "Technician")}</span>
+          ${c.id ? `<button type="button" class="btn btn-logout del-cv-btn" style="padding:0.28rem 0.6rem; font-size:0.78rem;">Delete</button>` : ""}
+        </div>
+      `;
+
+      if (c.id) {
+        div.querySelector(".del-cv-btn").addEventListener("click", () => {
+          deleteItem("technician_cvs", c.id);
+        });
+      }
+
+      cvsList.appendChild(div);
+    });
+  }
+
   loadAllData();
 </script>
 
 </body>
 </html>
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  deleteDoc,
-  doc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-async function deleteItem(colName, id, labelEl) {
-  try {
-    await deleteDoc(doc(db, colName, id));
-    loadAllData();
-  } catch (err) {
-    if (labelEl) {
-      labelEl.textContent = `Delete failed: ${err.message}`;
-    }
-  }
-}
 
-function renderCVs() {
-  const cvsList = document.getElementById("cvsList");
-  const cvCountLabel = document.getElementById("cvCountLabel");
-  cvsList.innerHTML = "";
-
-  cvCountLabel.textContent = `${cachedCVs.length} Cloud ${cachedCVs.length === 1 ? "Profile" : "Profiles"} Available`;
-
-  if (cachedCVs.length === 0) {
-    cvsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No technician CVs submitted yet. Be the first to publish your profile above!</div>`;
-    return;
-  }
-
-  cachedCVs.forEach((c) => {
-    const div = document.createElement("div");
-    div.className = "cv-card";
-    div.innerHTML = `
-      <strong style="color: var(--sky-dark); font-size: 1.08rem;">${escapeHTML(c.name)}</strong>
-      <div style="font-size: 0.86rem; font-weight: 700; color: var(--sky-primary); margin: 3px 0;">${escapeHTML(c.trade)}</div>
-      <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">${escapeHTML(c.experience)}</div>
-      ${c.contact ? `<div style="font-size: 0.86rem; margin-bottom: 6px;"><strong>Contact:</strong> ${escapeHTML(c.contact)}</div>` : ""}
-      ${c.fileName ? `<div style="font-size: 0.82rem; color: var(--sky-dark); margin-bottom: 6px;">📎 Resume Attached: ${escapeHTML(c.fileName)}</div>` : ""}
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">
-        <span class="tag">Account: ${escapeHTML(c.ownerEmail || "Technician")}</span>
-        <button type="button" class="btn btn-logout del-cv-btn" style="padding:0.3rem 0.65rem; font-size:0.78rem;">Delete</button>
-      </div>
-      <div class="cv-del-err" style="color:#991b1b; font-size:0.8rem; margin-top:0.3rem;"></div>
-    `;
-
-    div.querySelector(".del-cv-btn").addEventListener("click", () => {
-      deleteItem("technician_cvs", c.id, div.querySelector(".cv-del-err"));
-    });
-
-    cvsList.appendChild(div);
-  });
-}
-
-  
+      
