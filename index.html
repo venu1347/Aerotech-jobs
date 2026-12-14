@@ -1184,6 +1184,60 @@
 
 </body>
 </html>
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+async function deleteItem(colName, id, labelEl) {
+  try {
+    await deleteDoc(doc(db, colName, id));
+    loadAllData();
+  } catch (err) {
+    if (labelEl) {
+      labelEl.textContent = `Delete failed: ${err.message}`;
+    }
+  }
+}
 
+function renderCVs() {
+  const cvsList = document.getElementById("cvsList");
+  const cvCountLabel = document.getElementById("cvCountLabel");
+  cvsList.innerHTML = "";
+
+  cvCountLabel.textContent = `${cachedCVs.length} Cloud ${cachedCVs.length === 1 ? "Profile" : "Profiles"} Available`;
+
+  if (cachedCVs.length === 0) {
+    cvsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No technician CVs submitted yet. Be the first to publish your profile above!</div>`;
+    return;
+  }
+
+  cachedCVs.forEach((c) => {
+    const div = document.createElement("div");
+    div.className = "cv-card";
+    div.innerHTML = `
+      <strong style="color: var(--sky-dark); font-size: 1.08rem;">${escapeHTML(c.name)}</strong>
+      <div style="font-size: 0.86rem; font-weight: 700; color: var(--sky-primary); margin: 3px 0;">${escapeHTML(c.trade)}</div>
+      <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">${escapeHTML(c.experience)}</div>
+      ${c.contact ? `<div style="font-size: 0.86rem; margin-bottom: 6px;"><strong>Contact:</strong> ${escapeHTML(c.contact)}</div>` : ""}
+      ${c.fileName ? `<div style="font-size: 0.82rem; color: var(--sky-dark); margin-bottom: 6px;">📎 Resume Attached: ${escapeHTML(c.fileName)}</div>` : ""}
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">
+        <span class="tag">Account: ${escapeHTML(c.ownerEmail || "Technician")}</span>
+        <button type="button" class="btn btn-logout del-cv-btn" style="padding:0.3rem 0.65rem; font-size:0.78rem;">Delete</button>
+      </div>
+      <div class="cv-del-err" style="color:#991b1b; font-size:0.8rem; margin-top:0.3rem;"></div>
+    `;
+
+    div.querySelector(".del-cv-btn").addEventListener("click", () => {
+      deleteItem("technician_cvs", c.id, div.querySelector(".cv-del-err"));
+    });
+
+    cvsList.appendChild(div);
+  });
+}
 
   
