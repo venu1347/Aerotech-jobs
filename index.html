@@ -506,4 +506,59 @@
       });
 
       filtered.forEach((a) => {
-        const div =
+        const div = document.createElement("div");
+        div.className = "ad-card";
+        const placementLabel = a.placement || "Featured Ad";
+        div.innerHTML = `
+          <span class="ad-badge">${placementLabel}</span>
+          <strong style="display:block;">${a.brand || ""}</strong>
+          <h3>${a.headline || ""}</h3>
+          <p>${a.description || ""}</p>
+          <span class="badge">Posted by: ${a.ownerEmail || "N/A"}</span>
+        `;
+        adsList.appendChild(div);
+      });
+    }
+
+    function renderCVs() {
+      const cvsList = document.getElementById("cvsList");
+      cvsList.innerHTML = "";
+
+      cachedCVs.forEach((c) => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <h3>${c.name || ""}</h3>
+          <p><strong>Trade:</strong> ${c.trade || ""}</p>
+          <p><strong>Experience:</strong> ${c.experience || ""}</p>
+          ${c.contact ? `<p><strong>Contact:</strong> ${c.contact}</p>` : ""}
+          <span class="badge">Submitted by: ${c.ownerEmail || "N/A"}</span>
+        `;
+        cvsList.appendChild(div);
+      });
+    }
+
+    async function loadAllData() {
+      try {
+        const [jobsSnap, adsSnap, cvsSnap] = await Promise.all([
+          getDocs(collection(db, "job_requests")),
+          getDocs(collection(db, "ads_promotions")),
+          getDocs(collection(db, "technician_cvs"))
+        ]);
+
+        cachedJobs = jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        cachedAds = adsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        cachedCVs = cvsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        renderJobs();
+        renderAds();
+        renderCVs();
+      } catch (err) {
+        console.error("Error loading data:", err);
+      }
+    }
+
+    loadAllData();
+  </script>
+</body>
+</html>
