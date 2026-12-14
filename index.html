@@ -3,139 +3,566 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AeroTech Jobs | Aviation Careers, Vacancies & Ads Portal</title>
+  <title>AeroTech Jobs | Aircraft Technician Careers, Vacancies & Ads Portal</title>
   <style>
     :root {
       --sky-dark: #0369a1;
       --sky-primary: #0284c7;
+      --sky-bright: #38bdf8;
       --sky-light: #e0f2fe;
       --sky-pale: #f0f9ff;
       --gold-bg: #fffbeb;
       --gold-border: #fcd34d;
       --gold-text: #92400e;
+      --accent-gold: #d97706;
       --white: #ffffff;
       --text-dark: #0f172a;
       --text-muted: #475569;
       --border: #bae6fd;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --success-bg: #d1fae5;
+      --success-text: #065f46;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: var(--sky-pale); color: var(--text-dark); line-height: 1.5; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--sky-pale);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* HEADER & NAVIGATION */
     header {
       background: linear-gradient(135deg, var(--sky-dark), var(--sky-primary));
       color: var(--white);
-      padding: 1rem 5%;
+      padding: 0.95rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(2, 132, 199, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
-    .container { max-width: 1140px; margin: 1.5rem auto; padding: 0 1rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-    .panel, .card {
+    .logo span {
+      background: var(--white);
+      color: var(--sky-primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    .auth-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 0.58rem 1.1rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s, background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--sky-dark);
+    }
+
+    .btn-primary {
+      background: var(--sky-primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--sky-dark);
+    }
+
+    .btn-secondary {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+    }
+
+    .btn-ad {
+      background: var(--accent-gold);
+      color: var(--white);
+    }
+
+    .btn-ad:hover {
+      background: #b45309;
+    }
+
+    .btn-logout {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(rgba(3, 105, 161, 0.84), rgba(2, 132, 199, 0.8)),
+                  url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 5% 3.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      max-width: 800px;
+      margin: 0 auto 0.9rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 1.8rem;
+      color: var(--sky-light);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    /* CONTAINER & LAYOUT GRIDS */
+    .container {
+      max-width: 1140px;
+      margin: 1.8rem auto;
+      padding: 0 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+
+    /* FEATURED SPOTLIGHT BANNER */
+    .ad-banner {
+      background: linear-gradient(90deg, #ffffff 0%, #fffbeb 100%);
+      border: 2px dashed var(--gold-border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 3px 10px rgba(146, 64, 14, 0.06);
+      margin-bottom: 2rem;
+    }
+
+    /* SECTION HEADERS & FILTERS */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      color: var(--sky-dark);
+      font-size: 1.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--sky-dark);
+      padding: 0.38rem 0.9rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--sky-primary);
+      color: var(--white);
+      border-color: var(--sky-primary);
+    }
+
+    /* CARDS & PANELS */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.07);
+    }
+
+    .panel h3 {
+      color: var(--sky-dark);
+      margin-bottom: 0.35rem;
+      font-size: 1.28rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
+      padding: 1.35rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.urgent-card {
+      border-left: 4px solid #dc2626;
+    }
+
+    .card.featured-card {
+      border-left: 4px solid var(--sky-primary);
     }
 
     .ad-card {
       background: var(--gold-bg);
       border: 1px solid var(--gold-border);
       border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: 0 3px 10px rgba(146, 64, 14, 0.06);
+      padding: 1.35rem;
+      box-shadow: 0 4px 12px rgba(146, 64, 14, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    h2, h3 { color: var(--sky-dark); margin-bottom: 0.5rem; }
-    .ad-card h3, .ad-card strong { color: var(--gold-text); }
-    .muted { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
-
-    .form-group { margin-bottom: 0.85rem; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
-    input, select, textarea {
+    .ad-card img {
       width: 100%;
-      padding: 0.6rem 0.75rem;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      background: var(--white);
-    }
-
-    .btn {
-      padding: 0.6rem 1rem;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-
-    .btn-primary { background: var(--sky-primary); color: var(--white); }
-    .btn-secondary { background: var(--sky-light); color: var(--sky-dark); }
-    .btn-ad { background: #d97706; color: var(--white); }
-    .btn-logout { background: #fee2e2; color: #991b1b; }
-
-    .badge {
-      display: inline-block;
-      background: var(--sky-light);
-      color: var(--sky-dark);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 5px;
-      margin-top: 0.45rem;
-    }
-
-    .ad-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: var(--gold-text);
+      height: 150px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin-bottom: 0.8rem;
       border: 1px solid var(--gold-border);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 5px;
-      margin-bottom: 0.4rem;
     }
 
-    .msg { margin-top: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--sky-dark); }
-
-    .section-header {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
     }
 
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .company-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--sky-primary);
+      text-transform: uppercase;
+    }
+
+    .job-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0.2rem 0 0.45rem;
+    }
+
+    .tag {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .tag-urgent {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .tag-featured {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .ad-badge {
+      background: #fef3c7;
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .job-details {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-box {
+      background: var(--sky-pale);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .cv-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky-primary);
+      padding: 1.15rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* GALLERY STRIP */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 185px;
+      border: 2px solid var(--white);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(3, 105, 161, 0.92));
+      color: var(--white);
+      padding: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* FORMS */
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.78rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      background: var(--white);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sky-primary);
+    }
+
+    .status-msg {
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      display: block;
+    }
+
+    .status-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      display: block;
+    }
+
+    footer {
+      background: var(--sky-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 5%;
+      margin-top: 3.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      color: var(--sky-light);
+      margin-top: 0.4rem;
     }
   </style>
 </head>
 <body>
 
+  <!-- STICKY HEADER -->
   <header>
-    <div><strong>✈ AeroTech Jobs</strong> — Cloud Login, Vacancies, Ads & Technician CVs</div>
-    <div id="authStatusBar">Not logged in</div>
+    <div class="logo">
+      ✈ AeroTech Jobs <span>AVIATION PORTAL</span>
+    </div>
+    <nav>
+      <a href="#vacancies">Vacancies</a>
+      <a href="#ads-section">Ads & Training</a>
+      <a href="#cv-section">Technician CVs</a>
+      <a href="#post-portal">Post Vacancy / Ad</a>
+      <span class="auth-pill" id="authStatusBar">Not logged in</span>
+      <a href="#auth-panel" class="btn btn-white" id="headerAuthBtn">Login / Sign Up</a>
+    </nav>
   </header>
 
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <h1>Connecting Skilled Aircraft Technicians Directly With Hiring Companies</h1>
+    <p>Find verified airline & MRO vacancies with direct HR contacts, explore aviation training & promotions, or upload your technician CV to the cloud.</p>
+    <div class="hero-actions">
+      <a href="#vacancies" class="btn btn-white">Browse Technician Vacancies</a>
+      <a href="#post-portal" class="btn btn-primary" style="border: 1.5px solid #fff;">Post Vacancy or Ad</a>
+      <a href="#cv-section" class="btn btn-ad">Submit Technician CV</a>
+    </div>
+  </section>
+
   <main class="container">
-    <!-- LOGIN / SIGNUP PANEL -->
-    <section class="panel" id="authPanel">
-      <h2>Account Login / Sign Up</h2>
-      <p class="muted">Sign in or create an account with your email and password to post vacancies, showcase ads/promotions, or submit technician CVs.</p>
+
+    <!-- FEATURED HIRING DRIVE SPOTLIGHT -->
+    <div class="ad-banner">
+      <div>
+        <span class="ad-badge">Featured Hiring & Training Portal • Live Cloud Sync</span>
+        <h3 style="color: var(--sky-dark); font-size: 1.12rem;">Direct Airline, MRO & CAR-147 Aviation Recruitment Network</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">B1.1 Airframe & Engine, B2 Avionics, Line Maintenance (B737 / B777 / B787 / A320) & Hangar Operations.</p>
+      </div>
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <a href="#vacancies" class="btn btn-primary">View Live Vacancies</a>
+        <a href="#ads-section" class="btn btn-ad">View Promotions</a>
+      </div>
+    </div>
+
+    <!-- CLOUD ACCOUNT LOGIN / SIGN UP -->
+    <section class="panel" id="auth-panel" style="margin-bottom: 2.2rem;">
+      <h3>Cloud Account Login / Sign Up</h3>
+      <p class="subtitle">Sign in or create an account to tag your posted vacancies, advertisements, or technician CV with your verified email.</p>
       <div class="grid-3">
         <div class="form-group">
           <label for="accountRole">Account Type</label>
@@ -147,11 +574,11 @@
         </div>
         <div class="form-group">
           <label for="authEmail">Email Address *</label>
-          <input type="email" id="authEmail" placeholder="name@example.com" required />
+          <input type="email" id="authEmail" placeholder="name@example.com" />
         </div>
         <div class="form-group">
           <label for="authPassword">Password (min 6 characters) *</label>
-          <input type="password" id="authPassword" placeholder="Enter password" required />
+          <input type="password" id="authPassword" placeholder="Enter password" />
         </div>
       </div>
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -159,68 +586,137 @@
         <button class="btn btn-secondary" id="signupBtn" type="button">Create New Account</button>
         <button class="btn btn-logout" id="logoutBtn" type="button" style="display: none;">Logout</button>
       </div>
-      <div class="msg" id="authMsg"></div>
+      <div class="status-msg" id="authMsg"></div>
     </section>
 
-    <!-- FORMS FOR VACANCIES, ADS & TECHNICIAN CVS -->
-    <section class="grid-2">
-      <!-- COMPANY JOB VACANCY FORM -->
-      <div class="panel">
-        <h3>Post Company Job Vacancy</h3>
-        <p class="muted">Publish open roles with display options for companies and MROs.</p>
-        <form id="jobForm">
-          <div class="form-group">
-            <label for="jobCompany">Company Name *</label>
-            <input type="text" id="jobCompany" placeholder="Airline / MRO / Contractor" required />
-          </div>
-          <div class="form-group">
-            <label for="jobTitle">Job Role / Vacancy Title *</label>
-            <input type="text" id="jobTitle" placeholder="e.g. Aircraft Maintenance Technician" required />
-          </div>
-          <div class="form-group">
-            <label for="jobLocation">Location *</label>
-            <input type="text" id="jobLocation" placeholder="Airport / City" required />
-          </div>
-          <div class="grid-2" style="margin-top: 0; gap: 0.75rem;">
+    <!-- LIVE COMPANY JOB VACANCIES -->
+    <section id="vacancies">
+      <div class="section-header">
+        <h2>Latest Aircraft Technician Vacancies</h2>
+        <span style="font-size: 0.88rem; color: var(--text-muted);" id="jobCountLabel">Loading vacancies...</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" id="categoryPills">
+          <button class="filter-btn active" data-cat="ALL">All Categories</button>
+          <button class="filter-btn" data-cat="Line Maintenance">Line Maintenance</button>
+          <button class="filter-btn" data-cat="Base / Hangar">Base / Hangar</button>
+          <button class="filter-btn" data-cat="Licensed / B1-B2">Licensed / B1-B2</button>
+          <button class="filter-btn" data-cat="Avionics">Avionics (B2)</button>
+          <button class="filter-btn" data-cat="Trainee / Junior">Trainee / Junior</button>
+        </div>
+        <div>
+          <select id="jobDisplayFilter" aria-label="Filter vacancies by listing option" style="padding: 0.42rem 0.8rem; border-radius: 6px; border: 1.5px solid var(--border); font-weight: 600; color: var(--sky-dark);">
+            <option value="ALL">All Listing Types</option>
+            <option value="Standard Vacancy">Standard Vacancy</option>
+            <option value="Featured Vacancy">Featured Vacancy</option>
+            <option value="Urgent Hiring">Urgent Hiring</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="jobsList"></div>
+    </section>
+
+    <!-- AVIATION OPERATIONS GALLERY -->
+    <div class="gallery-strip">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=800&q=80" alt="Aircraft Engine Maintenance" />
+        <div class="gallery-caption">Turbine & Powerplant Line Checks</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=800&q=80" alt="Aircraft on Apron" />
+        <div class="gallery-caption">Ramp & Transit Maintenance Operations</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=800&q=80" alt="Hangar Operations" />
+        <div class="gallery-caption">Base Maintenance & Heavy Check Hangars</div>
+      </div>
+    </div>
+
+    <!-- LIVE ADS & PROMOTIONS SHOWCASE -->
+    <section id="ads-section" style="margin-top: 2.2rem;">
+      <div class="section-header">
+        <h2>Aviation Ads, Training & Promotions</h2>
+        <div>
+          <select id="adFilter" aria-label="Filter ads by placement" style="padding: 0.42rem 0.8rem; border-radius: 6px; border: 1.5px solid var(--border); font-weight: 600; color: var(--gold-text);">
+            <option value="ALL">All Ad Placements</option>
+            <option value="Featured Ad">Featured Ad</option>
+            <option value="Training & Courses">Training & Courses</option>
+            <option value="Hiring Spotlight">Hiring Spotlight</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="adsList"></div>
+    </section>
+
+    <!-- POST VACANCY & POST AD FORMS -->
+    <section id="post-portal" style="margin-top: 2.5rem;">
+      <div class="section-header">
+        <h2>Employer & Advertiser Cloud Publishing</h2>
+        <span style="font-size: 0.88rem; color: var(--text-muted);">100% Free Cloud Posting</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- COMPANY JOB VACANCY FORM -->
+        <div class="panel">
+          <h3>Post Company Job Vacancy</h3>
+          <p class="subtitle">Airlines, MROs, and Aviation Contractors can publish open roles with direct HR contact details.</p>
+          <form id="jobForm">
             <div class="form-group">
-              <label for="jobCategory">Vacancy Category</label>
-              <select id="jobCategory">
-                <option value="Line Maintenance">Line Maintenance</option>
-                <option value="Base / Hangar">Base / Hangar</option>
-                <option value="Licensed / B1-B2">Licensed / B1-B2</option>
-                <option value="Other Aviation Role">Other Aviation Role</option>
-              </select>
+              <label for="jobCompany">Company / MRO / Airline Name *</label>
+              <input type="text" id="jobCompany" placeholder="e.g. BlueSky Aviation MRO Pvt Ltd" required />
             </div>
             <div class="form-group">
-              <label for="jobDisplayOption">Display / Listing Option</label>
-              <select id="jobDisplayOption">
-                <option value="Standard Vacancy">Standard Vacancy</option>
-                <option value="Featured Vacancy">Featured Vacancy</option>
+              <label for="jobTitle">Job Role / Vacancy Title *</label>
+              <input type="text" id="jobTitle" placeholder="e.g. Aircraft Maintenance Technician (B787 / B777)" required />
+            </div>
+            <div class="form-group">
+              <label for="jobLocation">Airport / Base Location *</label>
+              <input type="text" id="jobLocation" placeholder="e.g. New Delhi (DEL) / Mumbai (BOM)" required />
+            </div>
+            <div class="grid-2" style="gap: 0.75rem;">
+              <div class="form-group">
+                <label for="jobCategory">Vacancy Category *</label>
+                <select id="jobCategory">
+                  <option value="Line Maintenance">Line Maintenance</option>
+                  <option value="Base / Hangar">Base / Hangar</option>
+                  <option value="Licensed / B1-B2">Licensed / B1-B2</option>
+                  <option value="Avionics">Avionics</option>
+                  <option value="Trainee / Junior">Trainee / Junior</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="jobDisplayOption">Display / Listing Option</label>
+                <select id="jobDisplayOption">
+                  <option value="Standard Vacancy">Standard Vacancy<                <option value="Featured Vacancy">Featured Vacancy</option>
                 <option value="Urgent Hiring">Urgent Hiring</option>
               </select>
             </div>
           </div>
           <div class="form-group">
-            <label for="jobDetails">HR Contact & Requirements *</label>
-            <textarea id="jobDetails" rows="2" placeholder="Email/phone, experience, fleet, shift details" required></textarea>
+            <label for="jobDetails">Direct HR Contact, Requirements & Shift Details *</label>
+            <textarea id="jobDetails" rows="3" placeholder="e.g. careers@company.com | +91 98XXXXXXXX — CAR-147 Diploma, 1+ yr widebody/narrowbody line maintenance experience." required></textarea>
           </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%;">Publish Job Vacancy to Cloud</button>
-          <div class="msg" id="jobMsg"></div>
+          <button class="btn btn-primary" type="submit" style="width: 100%; background: var(--sky-dark);">
+            Publish Job Vacancy to Cloud
+          </button>
+          <div class="status-msg" id="jobMsg"></div>
         </form>
       </div>
 
       <!-- ADVERTISEMENT / PROMOTION FORM -->
       <div class="panel">
-        <h3>Post Ad / Promotion</h3>
-        <p class="muted">Show sponsored ads, training programs, or brand highlights with placement options.</p>
+        <h3>Post Ad / Aviation Promotion</h3>
+        <p class="subtitle">Promote CAR-66 exam prep courses, MTO workshops, recruitment drives, or aviation brands.</p>
         <form id="adForm">
           <div class="form-group">
-            <label for="adBrand">Brand / Advertiser Name *</label>
-            <input type="text" id="adBrand" placeholder="MTO / Academy / Aviation Brand" required />
+            <label for="adBrand">Brand / MTO / Advertiser Name *</label>
+            <input type="text" id="adBrand" placeholder="e.g. AeroAcademy MTO / SkyLine MRO" required />
           </div>
           <div class="form-group">
             <label for="adHeadline">Ad Headline *</label>
-            <input type="text" id="adHeadline" placeholder="e.g. CAR-66 Module Prep / Avionics Workshop" required />
+            <input type="text" id="adHeadline" placeholder="e.g. DGCA CAR-66 Module 06 & 15 Crash Course" required />
           </div>
           <div class="form-group">
             <label for="adPlacement">Ad Option / Placement</label>
@@ -231,339 +727,463 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="adDescription">Ad Message & Contact / Link *</label>
-            <textarea id="adDescription" rows="2" placeholder="Offer details, dates, contact email/phone, or website" required></textarea>
-          </div>
-          <button class="btn btn-ad" type="submit" style="width: 100%;">Publish Ad to Cloud</button>
-          <div class="msg" id="adMsg"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- TECHNICIAN CV FORM -->
-    <section class="panel" style="margin-top: 1.5rem;">
-      <h3>Submit Technician CV</h3>
-      <p class="muted">Saves your CV details along with your logged-in account info.</p>
-      <form id="cvForm">
-        <div class="grid-2" style="margin-top: 0;">
-          <div class="form-group">
-            <label for="cvName">Full Name *</label>
-            <input type="text" id="cvName" placeholder="Your full name" required />
-          </div>
-          <div class="form-group">
-            <label for="cvTrade">Trade / Qualification *</label>
-            <input type="text" id="cvTrade" placeholder="e.g. AME Diploma / B1.1 / B2" required />
-          </div>
-          <div class="form-group">
-            <label for="cvExp">Experience, Fleet & Location *</label>
-            <input type="text" id="cvExp" placeholder="e.g. Widebody Line Maint - Delhi" required />
-          </div>
-          <div class="form-group">
-            <label for="cvContact">Contact Phone / Notes</label>
-            <input type="text" id="cvContact" placeholder="+91 XXXXX XXXXX" />
-          </div>
-        </div>
-        <button class="btn btn-primary" type="submit" style="width: 100%;">Save Technician CV to Cloud</button>
-        <div class="msg" id="cvMsg"></div>
-      </form>
-    </section>
-
-    <!-- LIVE ADS SHOWCASE -->
-    <section style="margin-top: 2rem;">
-      <div class="section-header">
-        <h2>Ads & Promotions</h2>
-        <div class="filter-bar">
-          <select id="adFilter" aria-label="Filter ads by option">
-            <option value="ALL">All Ad Options</option>
-            <option value="Featured Ad">Featured Ad</option>
-            <option value="Training & Courses">Training & Courses</option>
-            <option value="Hiring Spotlight">Hiring Spotlight</option>
-          </select>
-        </div>
-      </div>
-      <div class="cards" id="adsList"></div>
-    </section>
-
-    <!-- LIVE COMPANY JOB VACANCIES -->
-    <section style="margin-top: 2rem;">
-      <div class="section-header">
-        <h2>Stored Company Job Vacancies</h2>
-        <div class="filter-bar">
-          <select id="jobFilter" aria-label="Filter vacancies by option">
-            <option value="ALL">All Vacancy Options</option>
-            <option value="Standard Vacancy">Standard Vacancy</option>
-            <option value="Featured Vacancy">Featured Vacancy</option>
-            <option value="Urgent Hiring">Urgent Hiring</option>
-          </select>
-        </div>
-      </div>
-      <div class="cards" id="jobsList"></div>
-    </section>
-
-    <!-- LIVE STORED TECHNICIAN CVS -->
-    <section style="margin-top: 2rem;">
-      <h2>Stored Technician CVs</h2>
-      <div class="cards" id="cvsList"></div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
-      authDomain: "aerotech-jobs-db847.firebaseapp.com",
-      projectId: "aerotech-jobs-db847",
-      storageBucket: "aerotech-jobs-db847.firebasestorage.app",
-      messagingSenderId: "70254758496",
-      appId: "1:70254758496:web:17ac22c87a753d6cac9105",
-      measurementId: "G-HTHLN0CN05"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    let currentUser = null;
-    let cachedJobs = [];
-    let cachedAds = [];
-    let cachedCVs = [];
-
-    const authStatusBar = document.getElementById("authStatusBar");
-    const authMsg = document.getElementById("authMsg");
-    const logoutBtn = document.getElementById("logoutBtn");
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        authStatusBar.textContent = `Logged in: ${user.email}`;
-        logoutBtn.style.display = "inline-block";
-      } else {
-        authStatusBar.textContent = "Not logged in";
-        logoutBtn.style.display = "none";
-      }
-    });
-
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const role = document.getElementById("accountRole").value;
-      if (!email || !password) {
-        authMsg.textContent = "Please enter both email and password.";
-        return;
-      }
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await addDoc(collection(db, "users"), {
-          uid: cred.user.uid,
-          email: cred.user.email,
-          role,
-          createdAt: serverTimestamp()
-        });
-        authMsg.textContent = `Account created for ${cred.user.email} (${role}).`;
-      } catch (err) {
-        authMsg.textContent = `Sign up error: ${err.message}`;
-      }
-    });
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      if (!email || !password) {
-        authMsg.textContent = "Please enter both email and password.";
-        return;
-      }
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        authMsg.textContent = `Logged in as ${cred.user.email}.`;
-      } catch (err) {
-        authMsg.textContent = `Login error: ${err.message}`;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-      authMsg.textContent = "Logged out.";
-    });
-
-    document.getElementById("jobForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const jobMsg = document.getElementById("jobMsg");
-      try {
-        await addDoc(collection(db, "job_requests"), {
-          company: document.getElementById("jobCompany").value.trim(),
-          title: document.getElementById("jobTitle").value.trim(),
-          location: document.getElementById("jobLocation").value.trim(),
-          category: document.getElementById("jobCategory").value,
-          displayOption: document.getElementById("jobDisplayOption").value,
-          details: document.getElementById("jobDetails").value.trim(),
-          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
-          ownerUid: currentUser ? currentUser.uid : null,
-          createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        jobMsg.textContent = "Job vacancy saved to Firestore!";
-        loadAllData();
-      } catch (err) {
-        jobMsg.textContent = `Error saving vacancy: ${err.message}`;
-      }
-    });
-
-    document.getElementById("adForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const adMsg = document.getElementById("adMsg");
-      try {
-        await addDoc(collection(db, "ads_promotions"), {
-          brand: document.getElementById("adBrand").value.trim(),
-          headline: document.getElementById("adHeadline").value.trim(),
-          placement: document.getElementById("adPlacement").value,
-          description: document.getElementById("adDescription").value.trim(),
-          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
-          ownerUid: currentUser ? currentUser.uid : null,
-          createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        adMsg.textContent = "Ad / promotion saved to Firestore!";
-        loadAllData();
-      } catch (err) {
-        adMsg.textContent = `Error saving ad: ${err.message}`;
-      }
-    });
-
-    document.getElementById("cvForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const cvMsg = document.getElementById("cvMsg");
-      try {
-        await addDoc(collection(db, "technician_cvs"), {
-          name: document.getElementById("cvName").value.trim(),
-          trade: document.getElementById("cvTrade").value.trim(),
-          experience: document.getElementById("cvExp").value.trim(),
-          contact: document.getElementById("cvContact").value.trim(),
-          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
-          ownerUid: currentUser ? currentUser.uid : null,
-          createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        cvMsg.textContent = "Technician CV saved to Firestore!";
-        loadAllData();
-      } catch (err) {
-        cvMsg.textContent = `Error saving CV: ${err.message}`;
-      }
-    });
-
-    document.getElementById("jobFilter").addEventListener("change", renderJobs);
-    document.getElementById("adFilter").addEventListener("change", renderAds);
-
-    function renderJobs() {
-      const jobsList = document.getElementById("jobsList");
-      const selectedOption = document.getElementById("jobFilter").value;
-      jobsList.innerHTML = "";
-
-      const filtered = cachedJobs.filter((j) => {
-        if (selectedOption === "ALL") return true;
-        return (j.displayOption || "Standard Vacancy") === selectedOption;
-      });
-
-      filtered.forEach((j) => {
-        const div = document.createElement("div");
-        div.className = "card";
-        const optionLabel = j.displayOption || "Standard Vacancy";
-        const categoryLabel = j.category ? ` • ${j.category}` : "";
-        div.innerHTML = `
-          <span class="badge">${optionLabel}${categoryLabel}</span>
-          <strong style="display:block; margin-top:0.35rem;">${j.company || ""}</strong>
-          <h3>${j.title || ""}</h3>
-          <p>${j.location || ""}</p>
-          <p style="margin-top:0.35rem; font-size:0.9rem;">${j.details || ""}</p>
-          <span class="badge">Posted by: ${j.ownerEmail || "N/A"}</span>
-        `;
-        jobsList.appendChild(div);
-      });
-    }
-
-    function renderAds() {
-      const adsList = document.getElementById("adsList");
-      const selectedOption = document.getElementById("adFilter").value;
-      adsList.innerHTML = "";
-
-      const filtered = cachedAds.filter((a) => {
-        if (selectedOption === "ALL") return true;
-        return (a.placement || "Featured Ad") === selectedOption;
-      });
-
-      filtered.forEach((a) => {
-        const div = document.createElement("div");
-        div.className = "ad-card";
-        const placementLabel = a.placement || "Featured Ad";
-        div.innerHTML = `
-          <span class="ad-badge">${placementLabel}</span>
-          <strong style="display:block;">${a.brand || ""}</strong>
-          <h3>${a.headline || ""}</h3>
-          <p>${a.description || ""}</p>
-          <span class="badge">Posted by: ${a.ownerEmail || "N/A"}</span>
-        `;
-        adsList.appendChild(div);
-      });
-    }
-
-    function renderCVs() {
-      const cvsList = document.getElementById("cvsList");
-      cvsList.innerHTML = "";
-
-      cachedCVs.forEach((c) => {
-        const div = document.createElement("div");
-        div.className = "card";
-        div.innerHTML = `
-          <h3>${c.name || ""}</h3>
-          <p><strong>Trade:</strong> ${c.trade || ""}</p>
-          <p><strong>Experience:</strong> ${c.experience || ""}</p>
-          ${c.contact ? `<p><strong>Contact:</strong> ${c.contact}</p>` : ""}
-          <span class="badge">Submitted by: ${c.ownerEmail || "N/A"}</span>
-        `;
-        cvsList.appendChild(div);
-      });
-    }
-
-    async function loadAllData() {
-      try {
-        const [jobsSnap, adsSnap, cvsSnap] = await Promise.all([
-          getDocs(collection(db, "job_requests")),
-          getDocs(collection(db, "ads_promotions")),
-          getDocs(collection(db, "technician_cvs"))
-        ]);
-
-        cachedJobs = jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        cachedAds = adsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        cachedCVs = cvsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-
-        renderJobs();
-        renderAds();
-        renderCVs();
-      } catch (err) {
-        console.error("Error loading data:", err);
-      }
-    }
-
-    loadAllData();
-  </script>
-</body>
-</html>
-          <div class="form-group">
             <label for="adImageUrl">Ad Banner / Photo URL (optional)</label>
             <input type="url" id="adImageUrl" placeholder="https://example.com/ad-banner.jpg" />
           </div>
-    
+          <div class="form-group">
+            <label for="adDescription">Ad Message, Dates & Contact / Website *</label>
+            <textarea id="adDescription" rows="3" placeholder="Offer details, batch dates, contact email/phone, or website link" required></textarea>
+          </div>
+          <button class="btn btn-ad" type="submit" style="width: 100%;">
+            Publish Ad to Cloud
+          </button>
+          <div class="status-msg" id="adMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICIAN CV SUBMISSION & STORED PROFILES -->
+  <section id="cv-section" style="margin-top: 2.5rem;">
+    <div class="section-header">
+      <h2>Technician CV Upload & Registered Profiles</h2>
+      <span style="font-size: 0.88rem; color: var(--text-muted);" id="cvCountLabel">Visible to Hiring Companies</span>
+    </div>
+
+    <div class="panel" style="margin-bottom: 1.8rem;">
+      <h3>Submit Technician CV Profile</h3>
+      <p class="subtitle">Publish your qualifications, aircraft fleet experience, and contact details to the cloud for aviation recruiters.</p>
+      <form id="cvForm">
+        <div class="grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label for="cvName">Full Name *</label>
+            <input type="text" id="cvName" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="cvTrade">Trade / Qualification *</label>
+            <select id="cvTrade">
+              <option value="Aircraft Technician (B1.1 Airframe & Engine)">Aircraft Technician (B1.1 Airframe & Engine)</option>
+              <option value="Avionics Technician (B2)">Avionics Technician (B2)</option>
+              <option value="CAR-147 AME Diploma Holder">CAR-147 AME Diploma Holder</option>
+              <option value="Sheet Metal / Structures Technician">Sheet Metal / Structures Technician</option>
+              <option value="Junior Technician / AME Trainee">Junior Technician / AME Trainee</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cvExp">Aircraft Fleet Experience & Location *</label>
+            <input type="text" id="cvExp" placeholder="e.g. 2 Yrs Widebody Line Maint (B787 / B777) - Delhi" required />
+          </div>
+          <div class="form-group">
+            <label for="cvContact">Direct Phone / Email / CV Drive Link *</label>
+            <input type="text" id="cvContact" placeholder="+91 XXXXX XXXXX | email@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cvFile">Select Resume File for Reference (PDF / DOC — filename recorded)</label>
+          <input type="file" id="cvFile" accept=".pdf,.doc,.docx" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">
+          Save & Publish Technician CV to Cloud
+        </button>
+        <div class="status-msg" id="cvMsg"></div>
+      </form>
+    </div>
+
+    <div class="cards-grid" id="cvsList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>✈ AeroTech Jobs — Aircraft Technician Career, Vacancy & Aviation Ads Portal</strong>
+  <p>Helping Aircraft Maintenance Technicians connect directly with Airlines & MROs. Cloud-powered vacancies, promotions, and CV profiles.</p>
+</footer>
+
+<!-- FIREBASE MODULE SCRIPT -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
+    authDomain: "aerotech-jobs-db847.firebaseapp.com",
+    projectId: "aerotech-jobs-db847",
+    storageBucket: "aerotech-jobs-db847.firebasestorage.app",
+    messagingSenderId: "70254758496",
+    appId: "1:70254758496:web:17ac22c87a753d6cac9105",
+    measurementId: "G-HTHLN0CN05"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let cachedJobs = [];
+  let cachedAds = [];
+  let cachedCVs = [];
+  let selectedCategory = "ALL";
+
+  const sampleJobs = [
+    {
+      company: "AeroLine Engineering Services",
+      title: "Aircraft Maintenance Technician (Line Maint)",
+      category: "Line Maintenance",
+      displayOption: "Featured Vacancy",
+      location: "New Delhi (IGI Airport)",
+      details: "DGCA CAR-147 AME Diploma. Line maintenance experience on B787 / B777 / A320. Contact: hr@aeroline-mro.example | +91 11-2560-XXXX",
+      ownerEmail: "Verified Employer"
+    },
+    {
+      company: "BlueWing MRO Hangars",
+      title: "Base Maintenance Technician (Check A / C)",
+      category: "Base / Hangar",
+      displayOption: "Urgent Hiring",
+      location: "Hyderabad / Bengaluru",
+      details: "Airframe & Engine technician with 2+ years hangar experience and valid EWIS/FTS. Contact: recruitment@bluewingmro.example",
+      ownerEmail: "Verified Employer"
+    }
+  ];
+
+  const sampleAds = [
+    {
+      brand: "SkyLine MRO & Line Maintenance",
+      headline: "Walk-In Recruitment Drive — B1.1 & B2 Technicians",
+      placement: "Hiring Spotlight",
+      imageUrl: "",
+      description: "Hiring B1.1 & B2 Aircraft Technicians (Boeing 737 / 787 & Airbus A320 fleets). Immediate joining. Email CVs to careers@skylinemro.example.",
+      ownerEmail: "Sponsored"
+    }
+  ];
+
+  function escapeHTML(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function showStatus(el, message, isError = false) {
+    el.textContent = message;
+    el.className = isError ? "status-msg status-error" : "status-msg status-success";
+  }
+
+  const authStatusBar = document.getElementById("authStatusBar");
+  const authMsg = document.getElementById("authMsg");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const headerAuthBtn = document.getElementById("headerAuthBtn");
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    if (user) {
+      authStatusBar.textContent = `Logged in: ${user.email}`;
+      logoutBtn.style.display = "inline-block";
+      headerAuthBtn.textContent = "Account";
+    } else {
+      authStatusBar.textContent = "Not logged in";
+      logoutBtn.style.display = "none";
+      headerAuthBtn.textContent = "Login / Sign Up";
+    }
+  });
+
+  document.getElementById("signupBtn").addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const role = document.getElementById("accountRole").value;
+    if (!email || password.length < 6) {
+      showStatus(authMsg, "Please enter a valid email and a password of at least 6 characters.", true);
+      return;
+    }
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await addDoc(collection(db, "users"), {
+        uid: cred.user.uid,
+        email: cred.user.email,
+        role,
+        createdAt: serverTimestamp()
+      });
+      showStatus(authMsg, `Account created for ${cred.user.email} (${role}).`);
+    } catch (err) {
+      showStatus(authMsg, `Sign up error: ${err.message}`, true);
+    }
+  });
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    if (!email || !password) {
+      showStatus(authMsg, "Please enter both email and password.", true);
+      return;
+    }
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      showStatus(authMsg, `Logged in as ${cred.user.email}.`);
+    } catch (err) {
+      showStatus(authMsg, `Login error: ${err.message}`, true);
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    await signOut(auth);
+    showStatus(authMsg, "Logged out successfully.");
+  });
+
+  document.getElementById("jobForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const jobMsg = document.getElementById("jobMsg");
+    try {
+      await addDoc(collection(db, "job_requests"), {
+        company: document.getElementById("jobCompany").value.trim(),
+        title: document.getElementById("jobTitle").value.trim(),
+        location: document.getElementById("jobLocation").value.trim(),
+        category: document.getElementById("jobCategory").value,
+        displayOption: document.getElementById("jobDisplayOption").value,
+        details: document.getElementById("jobDetails").value.trim(),
+        ownerEmail: currentUser ? currentUser.email : "Guest / Direct Employer",
+        ownerUid: currentUser ? currentUser.uid : null,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showStatus(jobMsg, "Job vacancy published to cloud! Technicians can view your contact details above.");
+      loadAllData();
+    } catch (err) {
+      showStatus(jobMsg, `Error saving vacancy: ${err.message}`, true);
+    }
+  });
+
+  document.getElementById("adForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const adMsg = document.getElementById("adMsg");
+    try {
+      await addDoc(collection(db, "ads_promotions"), {
+        brand: document.getElementById("adBrand").value.trim(),
+        headline: document.getElementById("adHeadline").value.trim(),
+        placement: document.getElementById("adPlacement").value,
+        imageUrl: document.getElementById("adImageUrl").value.trim(),
+        description: document.getElementById("adDescription").value.trim(),
+        ownerEmail: currentUser ? currentUser.email : "Guest / Advertiser",
+        ownerUid: currentUser ? currentUser.uid : null,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showStatus(adMsg, "Ad / promotion published to cloud!");
+      loadAllData();
+    } catch (err) {
+      showStatus(adMsg, `Error saving ad: ${err.message}`, true);
+    }
+  });
+
+  document.getElementById("cvForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const cvMsg = document.getElementById("cvMsg");
+    const fileInput = document.getElementById("cvFile");
+    const attachedFileName = fileInput.files.length > 0 ? fileInput.files[0].name : "";
+
+    try {
+      await addDoc(collection(db, "technician_cvs"), {
+        name: document.getElementById("cvName").value.trim(),
+        trade: document.getElementById("cvTrade").value,
+        experience: document.getElementById("cvExp").value.trim(),
+        contact: document.getElementById("cvContact").value.trim(),
+        fileName: attachedFileName,
+        ownerEmail: currentUser ? currentUser.email : "Direct Technician Submission",
+        ownerUid: currentUser ? currentUser.uid : null,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showStatus(cvMsg, "Technician CV profile saved to cloud! Hiring companies can now view your profile below.");
+      loadAllData();
+    } catch (err) {
+      showStatus(cvMsg, `Error saving CV: ${err.message}`, true);
+    }
+  });
+
+  document.querySelectorAll("#categoryPills .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#categoryPills .filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.getAttribute("data-cat");
+      renderJobs();
+    });
+  });
+
+  document.getElementById("jobDisplayFilter").addEventListener("change", renderJobs);
+  document.getElementById("adFilter").addEventListener("change", renderAds);
+
+  function renderJobs() {
+    const jobsList = document.getElementById("jobsList");
+    const jobCountLabel = document.getElementById("jobCountLabel");
+    const selectedOption = document.getElementById("jobDisplayFilter").value;
+    jobsList.innerHTML = "";
+
+    const sourceJobs = cachedJobs.length > 0 ? cachedJobs : sampleJobs;
+
+    const filtered = sourceJobs.filter((j) => {
+      const matchCat = selectedCategory === "ALL" || (j.category || "") === selectedCategory;
+      const matchOpt = selectedOption === "ALL" || (j.displayOption || "Standard Vacancy") === selectedOption;
+      return matchCat && matchOpt;
+    });
+
+    jobCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "Vacancy" : "Vacancies"}`;
+
+    if (filtered.length === 0) {
+      jobsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No vacancies match the selected filter.</div>`;
+      return;
+    }
+
+    filtered.forEach((j) => {
+      const optionLabel = j.displayOption || "Standard Vacancy";
+      const card = document.createElement("div");
+      card.className = "card";
+      if (optionLabel === "Urgent Hiring") card.classList.add("urgent-card");
+      if (optionLabel === "Featured Vacancy") card.classList.add("featured-card");
+
+      const optBadgeClass =        optionLabel === "Urgent Hiring" ? "tag tag-urgent" :
+        optionLabel === "Featured Vacancy" ? "tag tag-featured" : "tag";
+
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="company-name">${escapeHTML(j.company)}</span>
+            <div>
+              <span class="${optBadgeClass}">${escapeHTML(optionLabel)}</span>
+              ${j.category ? `<span class="tag">${escapeHTML(j.category)}</span>` : ""}
+            </div>
+          </div>
+          <h3 class="job-title">${escapeHTML(j.title)}</h3>
+          <div class="job-details">
+            <p><strong>Location:</strong> ${escapeHTML(j.location)}</p>
+            <p>${escapeHTML(j.details)}</p>
+          </div>
+        </div>
+        <div class="contact-box">
+          <strong>Posted By:</strong> <span style="color: var(--sky-dark); font-weight: 600;">${escapeHTML(j.ownerEmail || "Employer")}</span>
+        </div>
+      `;
+      jobsList.appendChild(card);
+    });
+  }
+
+  function renderAds() {
+    const adsList = document.getElementById("adsList");
+    const selectedOption = document.getElementById("adFilter").value;
+    adsList.innerHTML = "";
+
+    const sourceAds = cachedAds.length > 0 ? cachedAds : sampleAds;
+
+    const filtered = sourceAds.filter((a) => {
+      if (selectedOption === "ALL") return true;
+      return (a.placement || "Featured Ad") === selectedOption;
+    });
+
+    if (filtered.length === 0) {
+      adsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No ads match this placement filter.</div>`;
+      return;
+    }
+
+    filtered.forEach((a) => {
+      const div = document.createElement("div");
+      div.className = "ad-card";
+      const placementLabel = a.placement || "Featured Ad";
+      const safeImg = a.imageUrl && a.imageUrl.startsWith("http")
+        ? `<img src="${escapeHTML(a.imageUrl)}" alt="${escapeHTML(a.brand)}" onerror="this.style.display='none'" />`
+        : "";
+
+      div.innerHTML = `
+        <div>
+          ${safeImg}
+          <span class="ad-badge">${escapeHTML(placementLabel)}</span>
+          <strong style="display:block; color: var(--gold-text); text-transform: uppercase; font-size: 0.88rem;">${escapeHTML(a.brand)}</strong>
+          <h3 style="color: var(--text-dark); margin: 0.25rem 0 0.5rem;">${escapeHTML(a.headline)}</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.85rem;">${escapeHTML(a.description)}</p>
+        </div>
+        <div>
+          <span class="tag" style="background: #fef3c7; color: var(--gold-text);">Posted by: ${escapeHTML(a.ownerEmail || "Advertiser")}</span>
+        </div>
+      `;
+      adsList.appendChild(div);
+    });
+  }
+
+  function renderCVs() {
+    const cvsList = document.getElementById("cvsList");
+    const cvCountLabel = document.getElementById("cvCountLabel");
+    cvsList.innerHTML = "";
+
+    cvCountLabel.textContent = `${cachedCVs.length} Cloud ${cachedCVs.length === 1 ? "Profile" : "Profiles"} Available`;
+
+    if (cachedCVs.length === 0) {
+      cvsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No technician CVs submitted yet. Be the first to publish your profile above!</div>`;
+      return;
+    }
+
+    cachedCVs.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "cv-card";
+      div.innerHTML = `
+        <strong style="color: var(--sky-dark); font-size: 1.08rem;">${escapeHTML(c.name)}</strong>
+        <div style="font-size: 0.86rem; font-weight: 700; color: var(--sky-primary); margin: 3px 0;">${escapeHTML(c.trade)}</div>
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">${escapeHTML(c.experience)}</div>
+        ${c.contact ? `<div style="font-size: 0.86rem; margin-bottom: 6px;"><strong>Contact:</strong> ${escapeHTML(c.contact)}</div>` : ""}
+        ${c.fileName ? `<div style="font-size: 0.82rem; color: var(--sky-dark); margin-bottom: 6px;">📎 Resume Attached: ${escapeHTML(c.fileName)}</div>` : ""}
+        <span class="tag">Account: ${escapeHTML(c.ownerEmail || "Technician")}</span>
+      `;
+      cvsList.appendChild(div);
+    });
+  }
+
+  function sortByNewest(items) {
+    return items.sort((a, b) => {
+      const tA = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+      const tB = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+      return tB - tA;
+    });
+  }
+
+  async function loadAllData() {
+    try {
+      const [jobsSnap, adsSnap, cvsSnap] = await Promise.all([
+        getDocs(collection(db, "job_requests")),
+        getDocs(collection(db, "ads_promotions")),
+        getDocs(collection(db, "technician_cvs"))
+      ]);
+
+      cachedJobs = sortByNewest(jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      cachedAds = sortByNewest(adsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      cachedCVs = sortByNewest(cvsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+
+      renderJobs();
+      renderAds();
+      renderCVs();
+    } catch (err) {
+      console.error("Error loading Firestore data:", err);
+      renderJobs();
+      renderAds();
+      renderCVs();
+    }
+  }
+
+  loadAllData();
+</script>
+
+</body>
+</html>
+
+
+  
