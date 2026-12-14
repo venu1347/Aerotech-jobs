@@ -502,4 +502,78 @@
         const div = document.createElement("div");
         div.className = "ad-card";
         const placementLabel = a.placement || "Featured Ad";
-        div
+        div        div.innerHTML = `
+          <span class="badge">${placementLabel}</span>
+          <strong style="display:block; margin-top:0.35rem;">${a.title || ""}</strong>
+          <p>${a.details || ""}</p>
+        `;
+        adsList.appendChild(div);
+      });
+    }
+
+    const authStatusEl = document.getElementById("authStatus") || document.querySelector("header p, .auth-status");
+    const authMessageEl = document.getElementById("authMessage");
+    const accountTypeEl = document.getElementById("accountType");
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+
+    function showAuthMessage(msg, isError = false) {
+      if (authMessageEl) {
+        authMessageEl.textContent = msg;
+        authMessageEl.style.color = isError ? "#b91c1c" : "#065f46";
+      } else {
+        alert(msg);
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (authStatusEl) {
+        authStatusEl.textContent = user ? `Logged in: ${user.email}` : "Not logged in";
+      }
+    });
+
+    if (loginBtn) {
+      loginBtn.addEventListener("click", async () => {
+        const email = emailEl?.value.trim();
+        const password = passwordEl?.value;
+        if (!email || !password) {
+          showAuthMessage("Please enter both email and password.", true);
+          return;
+        }
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          showAuthMessage("Logged in successfully.");
+        } catch (err) {
+          showAuthMessage(err.message || "Login failed.", true);
+        }
+      });
+    }
+
+    if (signupBtn) {
+      signupBtn.addEventListener("click", async () => {
+        const email = emailEl?.value.trim();
+        const password = passwordEl?.value;
+        const accountType = accountTypeEl?.value || "Technician / Job Seeker";
+        if (!email || !password) {
+          showAuthMessage("Please enter both email and password.", true);
+          return;
+        }
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            email,
+            accountType,
+            createdAt: new Date().toISOString()
+          }, { merge: true });
+          showAuthMessage("Account created successfully.");
+        } catch (err) {
+          showAuthMessage(err.message || "Sign up failed.", true);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
