@@ -566,3 +566,29 @@
             <label for="adImageUrl">Ad Banner / Photo URL (optional)</label>
             <input type="url" id="adImageUrl" placeholder="https://example.com/ad-banner.jpg" />
           </div>
+    body {
+      background: radial-gradient(circle at top, #e0f2fe 0%, #f0f9ff 55%, #ffffff 100%);
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(120deg, #082f49 0%, #0369a1 55%, #0284c7 100%);
+      color: var(--white);
+      padding: 1.1rem 5%;
+      box-shadow: 0 4px 16px rgba(3, 105, 161, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .panel, .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sky-primary);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
+    }
