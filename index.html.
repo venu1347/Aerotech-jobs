@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroTech Jobs | Aviation Careers, Vacancies & Ads Portal</title>
+  <style>
+    :root {
+      --sky-dark: #0369a1;
+      --sky-primary: #0284c7;
+      --sky-light: #e0f2fe;
+      --sky-pale: #f0f9ff;
+      --gold-bg: #fffbeb;
+      --gold-border: #fcd34d;
+      --gold-text: #92400e;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #bae6fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--sky-pale); color: var(--text-dark); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--sky-dark), var(--sky-primary));
+      color: var(--white);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .container { max-width: 1140px; margin: 1.5rem auto; padding: 0 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+
+    .panel, .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
+    }
+
+    .ad-card {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 3px 10px rgba(146, 64, 14, 0.06);
+    }
+
+    h2, h3 { color: var(--sky-dark); margin-bottom: 0.5rem; }
+    .ad-card h3, .ad-card strong { color: var(--gold-text); }
+    .muted { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .form-group { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+
+    .btn {
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary { background: var(--sky-primary); color: var(--white); }
+    .btn-secondary { background: var(--sky-light); color: var(--sky-dark); }
+    .btn-ad { background: #d97706; color: var(--white); }
+    .btn-logout { background: #fee2e2; color: #991b1b; }
+
+    .badge {
+      display: inline-block;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-top: 0.45rem;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .msg { margin-top: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--sky-dark); }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div><strong>✈ AeroTech Jobs</strong> — Cloud Login, Vacancies, Ads & Technician CVs</div>
+    <div id="authStatusBar">Not logged in</div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN / SIGNUP PANEL -->
+    <section class="panel" id="authPanel">
+      <h2>Account Login / Sign Up</h2>
+      <p class="muted">Sign in or create an account with your email and password to post vacancies, showcase ads/promotions, or submit technician CVs.</p>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="accountRole">Account Type</label>
+          <select id="accountRole">
+            <option value="Technician">Technician / Job Seeker</option>
+            <option value="Company">Hiring Company / MRO</option>
+            <option value="Advertiser">Advertiser / Training & Brand</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address *</label>
+          <input type="email" id="authEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password (min 6 characters) *</label>
+          <input type="password" id="authPassword" placeholder="Enter password" required />
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="loginBtn" type="button">Login</button>
+        <button class="btn btn-secondary" id="signupBtn" type="button">Create New Account</button>
+        <button class="btn btn-logout" id="logoutBtn" type="button" style="display: none;">Logout</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </section>
+
+    <!-- FORMS FOR VACANCIES, ADS & TECHNICIAN CVS -->
+    <section class="grid-2">
+      <!-- COMPANY JOB VACANCY FORM -->
+      <div class="panel">
+        <h3>Post Company Job Vacancy</h3>
+        <p class="muted">Publish open roles with display options for companies and MROs.</p>
+        <form id="jobForm">
+          <div class="form-group">
+            <label for="jobCompany">Company Name *</label>
+            <input type="text" id="jobCompany" placeholder="Airline / MRO / Contractor" required />
+          </div>
+          <div class="form-group">
+            <label for="jobTitle">Job Role / Vacancy Title *</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Aircraft Maintenance Technician" required />
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location *</label>
+            <input type="text" id="jobLocation" placeholder="Airport / City" required />
+          </div>
+          <div class="grid-2" style="margin-top: 0; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="jobCategory">Vacancy Category</label>
+              <select id="jobCategory">
+                <option value="Line Maintenance">Line Maintenance</option>
+                <option value="Base / Hangar">Base / Hangar</option>
+                <option value="Licensed / B1-B2">Licensed / B1-B2</option>
+                <option value="Other Aviation Role">Other Aviation Role</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="jobDisplayOption">Display / Listing Option</label>
+              <select id="jobDisplayOption">
+                <option value="Standard Vacancy">Standard Vacancy</option>
+                <option value="Featured Vacancy">Featured Vacancy</option>
+                <option value="Urgent Hiring">Urgent Hiring</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="jobDetails">HR Contact & Requirements *</label>
+            <textarea id="jobDetails" rows="2" placeholder="Email/phone, experience, fleet, shift details" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Publish Job Vacancy to Cloud</button>
+          <div class="msg" id="jobMsg"></div>
+        </form>
+      </div>
+
+      <!-- ADVERTISEMENT / PROMOTION FORM -->
+      <div class="panel">
+        <h3>Post Ad / Promotion</h3>
+        <p class="muted">Show sponsored ads, training programs, or brand highlights with placement options.</p>
+        <form id="adForm">
+          <div class="form-group">
+            <label for="adBrand">Brand / Advertiser Name *</label>
+            <input type="text" id="adBrand" placeholder="MTO / Academy / Aviation Brand" required />
+          </div>
+          <div class="form-group">
+            <label for="adHeadline">Ad Headline *</label>
+            <input type="text" id="adHeadline" placeholder="e.g. CAR-66 Module Prep / Avionics Workshop" required />
+          </div>
+          <div class="form-group">
+            <label for="adPlacement">Ad Option / Placement</label>
+            <select id="adPlacement">
+              <option value="Featured Ad">Featured Ad</option>
+              <option value="Training & Courses">Training & Courses</option>
+              <option value="Hiring Spotlight">Hiring Spotlight</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adDescription">Ad Message & Contact / Link *</label>
+            <textarea id="adDescription" rows="2" placeholder="Offer details, dates, contact email/phone, or website" required></textarea>
+          </div>
+          <button class="btn btn-ad" type="submit" style="width: 100%;">Publish Ad to Cloud</button>
+          <div class="msg" id="adMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TECHNICIAN CV FORM -->
+    <section class="panel" style="margin-top: 1.5rem;">
+      <h3>Submit Technician CV</h3>
+      <p class="muted">Saves your CV details along with your logged-in account info.</p>
+      <form id="cvForm">
+        <div class="grid-2" style="margin-top: 0;">
+          <div class="form-group">
+            <label for="cvName">Full Name *</label>
+            <input type="text" id="cvName" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="cvTrade">Trade / Qualification *</label>
+            <input type="text" id="cvTrade" placeholder="e.g. AME Diploma / B1.1 / B2" required />
+          </div>
+          <div class="form-group">
+            <label for="cvExp">Experience, Fleet & Location *</label>
+            <input type="text" id="cvExp" placeholder="e.g. Widebody Line Maint - Delhi" required />
+          </div>
+          <div class="form-group">
+            <label for="cvContact">Contact Phone / Notes</label>
+            <input type="text" id="cvContact" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Save Technician CV to Cloud</button>
+        <div class="msg" id="cvMsg"></div>
+      </form>
+    </section>
+
+    <!-- LIVE ADS SHOWCASE -->
+    <section style="margin-top: 2rem;">
+      <div class="section-header">
+        <h2>Ads & Promotions</h2>
+        <div class="filter-bar">
+          <select id="adFilter" aria-label="Filter ads by option">
+            <option value="ALL">All Ad Options</option>
+            <option value="Featured Ad">Featured Ad</option>
+            <option value="Training & Courses">Training & Courses</option>
+            <option value="Hiring Spotlight">Hiring Spotlight</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards" id="adsList"></div>
+    </section>
+
+    <!-- LIVE COMPANY JOB VACANCIES -->
+    <section style="margin-top: 2rem;">
+      <div class="section-header">
+        <h2>Stored Company Job Vacancies</h2>
+        <div class="filter-bar">
+          <select id="jobFilter" aria-label="Filter vacancies by option">
+            <option value="ALL">All Vacancy Options</option>
+            <option value="Standard Vacancy">Standard Vacancy</option>
+            <option value="Featured Vacancy">Featured Vacancy</option>
+            <option value="Urgent Hiring">Urgent Hiring</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards" id="jobsList"></div>
+    </section>
+
+    <!-- LIVE STORED TECHNICIAN CVS -->
+    <section style="margin-top: 2rem;">
+      <h2>Stored Technician CVs</h2>
+      <div class="cards" id="cvsList"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
+      authDomain: "aerotech-jobs-db847.firebaseapp.com",
+      projectId: "aerotech-jobs-db847",
+      storageBucket: "aerotech-jobs-db847.firebasestorage.app",
+      messagingSenderId: "70254758496",
+      appId: "1:70254758496:web:17ac22c87a753d6cac9105",
+      measurementId: "G-HTHLN0CN05"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let cachedJobs = [];
+    let cachedAds = [];
+
+    const authStatusBar = document.getElementById("authStatusBar");
+    const authMsg = document.getElementById("authMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        authStatusBar.textContent = `Logged in: ${user.email}`;
+        logoutBtn.style.display = "inline-block";
+      } else {
+        authStatusBar.textContent = "Not logged in";
+        logoutBtn.style.display = "none";
+      }
+    });
+
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const role = document.getElementById("accountRole").value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await addDoc(collection(db, "users"), {
+          uid: cred.user.uid,
+          email: cred.user.email,
+          role,
+          createdAt: serverTimestamp()
+        });
+        authMsg.textContent = `Account created for ${cred.user.email} (${role}).`;
+      } catch (err) {
+        authMsg.textContent = `Sign up error: ${err.message}`;
+      }
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        authMsg.textContent = `Logged in as ${cred.user.email}.`;
+      } catch (err) {
+        authMsg.textContent = `Login error: ${err.message}`;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      authMsg.textContent = "Logged out.";
+    });
+
+    document.getElementById("jobForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const jobMsg = document.getElementById("jobMsg");
+      try {
+        await addDoc(collection(db, "job_requests"), {
+          company: document.getElementById("jobCompany").value.trim(),
+          title: document.getElementById("jobTitle").value.trim(),
+          location: document.getElementById("jobLocation").value.trim(),
+          category: document.getElementById("jobCategory").value,
+          displayOption: document.getElementById("jobDisplayOption").value,
+          details: document.getElementById("jobDetails").value.trim(),
+          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        jobMsg.textContent = "Job vacancy saved to Firestore!";
+        loadAllData();
+      } catch (err) {
+        jobMsg.textContent = `Error saving vacancy: ${err.message}`;
+      }
+    });
+
+    document.getElementById("adForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const adMsg = document.getElementById("adMsg");
+      try {
+        await addDoc(collection(db, "ads_promotions"), {
+          brand: document.getElementById("adBrand").value.trim(),
+          headline: document.getElementById("adHeadline").value.trim(),
+          placement: document.getElementById("adPlacement").value,
+          description: document.getElementById("adDescription").value.trim(),
+          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        adMsg.textContent = "Ad / promotion saved to Firestore!";
+        loadAllData();
+      } catch (err) {
+        adMsg.textContent = `Error saving ad: ${err.message}`;
+      }
+    });
+
+    document.getElementById("cvForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cvMsg = document.getElementById("cvMsg");
+      try {
+        await addDoc(collection(db, "technician_cvs"), {
+          name: document.getElementById("cvName").value.trim(),
+          trade: document.getElementById("cvTrade").value.trim(),
+          experience: document.getElementById("cvExp").value.trim(),
+          contact: document.getElementById("cvContact").value.trim(),
+          ownerEmail: currentUser ? currentUser.email : "Guest / Unauthenticated",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        cvMsg.textContent = "Technician CV saved to Firestore!";
+        loadAllData();
+      } catch (err) {
+        cvMsg.textContent = `Error saving CV: ${err.message}`;
+      }
+    });
+
+    document.getElementById("jobFilter").addEventListener("change", renderJobs);
+    document.getElementById("adFilter").addEventListener("change", renderAds);
+
+    function renderJobs() {
+      const jobsList = document.getElementById("jobsList");
+      const selectedOption = document.getElementById("jobFilter").value;
+      jobsList.innerHTML = "";
+
+      const filtered = cachedJobs.filter((j) => {
+        if (selectedOption === "ALL") return true;
+        return (j.displayOption || "Standard Vacancy") === selectedOption;
+      });
+
+      filtered.forEach((j) => {
+        const div = document.createElement("div");
+        div.className = "card";
+        const optionLabel = j.displayOption || "Standard Vacancy";
+        const categoryLabel = j.category ? ` • ${j.category}` : "";
+        div.innerHTML = `
+          <span class="badge">${optionLabel}${categoryLabel}</span>
+          <strong style="display:block; margin-top:0.35rem;">${j.company || ""}</strong>
+          <h3>${j.title || ""}</h3>
+          <p>${j.location || ""}</p>
+          <p style="margin-top:0.35rem; font-size:0.9rem;">${j.details || ""}</p>
+          <span class="badge">Posted by: ${j.ownerEmail || "N/A"}</span>
+        `;
+        jobsList.appendChild(div);
+      });
+    }
+
+    function renderAds() {
+      const adsList = document.getElementById("adsList");
+      const selectedOption = document.getElementById("adFilter").value;
+      adsList.innerHTML = "";
+
+      const filtered = cachedAds.filter((a) => {
+        if (selectedOption === "ALL") return true;
+        return (a.placement || "Featured Ad") === selectedOption;
+      });
+
+      filtered.forEach((a) => {
+        const div = document.createElement("div");
+        div.className = "ad-card";
+        const placementLabel = a.placement || "Featured Ad";
+        div
