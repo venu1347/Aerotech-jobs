@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AeroTech Jobs | Aircraft Technician Careers, Vacancies & Ads Portal</title>
+  <title>AeroTech Jobs | Aircraft Technician Careers, Vacancies & Ads Portal</title>  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
   <style>
     :root {
       --sky-dark: #0369a1;
@@ -1318,7 +1319,14 @@
     }
   }
 
-  loadAllData();
+  loadAllData();    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Service worker registration failed:", err);
+        });
+      });
+        }
+    
 </script>
 
 </body>
