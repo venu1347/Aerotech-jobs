@@ -112,10 +112,15 @@
       font-weight: 600;
       cursor: pointer;
       font-size: 0.9rem;
-      transition: transform 0.15s, background 0.2s;
+      transition: transform 0.15s, background 0.2s, opacity 0.2s;
       text-decoration: none;
       display: inline-block;
       text-align: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn:active {
@@ -489,6 +494,12 @@
       display: none;
     }
 
+    .status-info {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      display: block;
+    }
+
     .status-success {
       background: var(--success-bg);
       color: var(--success-text);
@@ -685,557 +696,476 @@
                   <option value="Avionics">Avionics</option>
                   <option value="Trainee / Junior">Trainee / Junior</option>
                 </select>
-              </div>
-              <div class="form-group">
+              </div>              <div class="form-group">
                 <label for="jobDisplayOption">Display / Listing Option</label>
                 <select id="jobDisplayOption">
-                  <option value="Standard Vacancy">Standard Vacancy<                <option value="Featured Vacancy">Featured Vacancy</option>
-                <option value="Urgent Hiring">Urgent Hiring</option>
+                  <option value="Standard Vacancy">Standard Vacancy</option>
+                  <option value="Featured Vacancy">Featured Vacancy</option>
+                  <option value="Urgent Hiring">Urgent Hiring</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="jobDetails">Direct HR Contact, Requirements & Shift Details *</label>
+              <textarea id="jobDetails" rows="3" placeholder="e.g. careers@company.com | +91 98XXXXXXXX — CAR-147 Diploma, 1+ yr widebody/narrowbody line maintenance experience." required></textarea>
+            </div>
+            <button class="btn btn-primary" id="jobSubmitBtn" type="submit" style="width: 100%; background: var(--sky-dark);">
+              Publish Job Vacancy to Cloud
+            </button>
+            <div class="status-msg" id="jobMsg"></div>
+          </form>
+        </div>
+
+        <!-- ADVERTISEMENT / PROMOTION FORM -->
+        <div class="panel">
+          <h3>Post Ad / Aviation Promotion</h3>
+          <p class="subtitle">Promote CAR-66 exam prep courses, MTO workshops, recruitment drives, or aviation brands.</p>
+          <form id="adForm">
+            <div class="form-group">
+              <label for="adBrand">Brand / MTO / Advertiser Name *</label>
+              <input type="text" id="adBrand" placeholder="e.g. AeroAcademy MTO / SkyLine MRO" required />
+            </div>
+            <div class="form-group">
+              <label for="adHeadline">Ad Headline *</label>
+              <input type="text" id="adHeadline" placeholder="e.g. DGCA CAR-66 Module 06 & 15 Crash Course" required />
+            </div>
+            <div class="form-group">
+              <label for="adPlacement">Ad Option / Placement</label>
+              <select id="adPlacement">
+                <option value="Featured Ad">Featured Ad</option>
+                <option value="Training & Courses">Training & Courses</option>
+                <option value="Hiring Spotlight">Hiring Spotlight</option>
               </select>
             </div>
-          </div>
-          <div class="form-group">
-            <label for="jobDetails">Direct HR Contact, Requirements & Shift Details *</label>
-            <textarea id="jobDetails" rows="3" placeholder="e.g. careers@company.com | +91 98XXXXXXXX — CAR-147 Diploma, 1+ yr widebody/narrowbody line maintenance experience." required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%; background: var(--sky-dark);">
-            Publish Job Vacancy to Cloud
-          </button>
-          <div class="status-msg" id="jobMsg"></div>
-        </form>
+            <div class="form-group">
+              <label for="adImageUrl">Ad Banner / Photo URL (optional)</label>
+              <input type="url" id="adImageUrl" placeholder="https://example.com/ad-banner.jpg" />
+            </div>
+            <div class="form-group">
+              <label for="adDescription">Ad Message, Dates & Contact / Website *</label>
+              <textarea id="adDescription" rows="3" placeholder="Offer details, batch dates, contact email/phone, or website link" required></textarea>
+            </div>
+            <button class="btn btn-ad" id="adSubmitBtn" type="submit" style="width: 100%;">
+              Publish Ad to Cloud
+            </button>
+            <div class="status-msg" id="adMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICIAN CV SUBMISSION & STORED PROFILES -->
+    <section id="cv-section" style="margin-top: 2.5rem;">
+      <div class="section-header">
+        <h2>Technician CV Upload & Registered Profiles</h2>
+        <span style="font-size: 0.88rem; color: var(--text-muted);" id="cvCountLabel">Visible to Hiring Companies</span>
       </div>
 
-      <!-- ADVERTISEMENT / PROMOTION FORM -->
-      <div class="panel">
-        <h3>Post Ad / Aviation Promotion</h3>
-        <p class="subtitle">Promote CAR-66 exam prep courses, MTO workshops, recruitment drives, or aviation brands.</p>
-        <form id="adForm">
-          <div class="form-group">
-            <label for="adBrand">Brand / MTO / Advertiser Name *</label>
-            <input type="text" id="adBrand" placeholder="e.g. AeroAcademy MTO / SkyLine MRO" required />
-          </div>
-          <div class="form-group">
-            <label for="adHeadline">Ad Headline *</label>
-            <input type="text" id="adHeadline" placeholder="e.g. DGCA CAR-66 Module 06 & 15 Crash Course" required />
-          </div>
-          <div class="form-group">
-            <label for="adPlacement">Ad Option / Placement</label>
-            <select id="adPlacement">
-              <option value="Featured Ad">Featured Ad</option>
-              <option value="Training & Courses">Training & Courses</option>
-              <option value="Hiring Spotlight">Hiring Spotlight</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="adImageUrl">Ad Banner / Photo URL (optional)</label>
-            <input type="url" id="adImageUrl" placeholder="https://example.com/ad-banner.jpg" />
-          </div>
-          <div class="form-group">
-            <label for="adDescription">Ad Message, Dates & Contact / Website *</label>
-            <textarea id="adDescription" rows="3" placeholder="Offer details, batch dates, contact email/phone, or website link" required></textarea>
-          </div>
-          <button class="btn btn-ad" type="submit" style="width: 100%;">
-            Publish Ad to Cloud
-          </button>
-          <div class="status-msg" id="adMsg"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- TECHNICIAN CV SUBMISSION & STORED PROFILES -->
-  <section id="cv-section" style="margin-top: 2.5rem;">
-    <div class="section-header">
-      <h2>Technician CV Upload & Registered Profiles</h2>
-      <span style="font-size: 0.88rem; color: var(--text-muted);" id="cvCountLabel">Visible to Hiring Companies</span>
-    </div>
-
-    <div class="panel" style="margin-bottom: 1.8rem;">
-      <h3>Submit Technician CV Profile</h3>
-      <p class="subtitle">Publish your qualifications, aircraft fleet experience, and contact details to the cloud for aviation recruiters.</p>
-      <form id="cvForm">
-        <div class="grid-2" style="gap: 1rem;">
-          <div class="form-group">
-            <label for="cvName">Full Name *</label>
-            <input type="text" id="cvName" placeholder="Enter your full name" required />
-          </div>
-          <div class="form-group">
-            <label for="cvTrade">Trade / Qualification *</label>
-            <select id="cvTrade">
-              <option value="Aircraft Technician (B1.1 Airframe & Engine)">Aircraft Technician (B1.1 Airframe & Engine)</option>
-              <option value="Avionics Technician (B2)">Avionics Technician (B2)</option>
-              <option value="CAR-147 AME Diploma Holder">CAR-147 AME Diploma Holder</option>
-              <option value="Sheet Metal / Structures Technician">Sheet Metal / Structures Technician</option>
-              <option value="Junior Technician / AME Trainee">Junior Technician / AME Trainee</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="cvExp">Aircraft Fleet Experience & Location *</label>
-            <input type="text" id="cvExp" placeholder="e.g. 2 Yrs Widebody Line Maint (B787 / B777) - Delhi" required />
-          </div>
-          <div class="form-group">
-            <label for="cvContact">Direct Phone / Email / CV Drive Link *</label>
-            <input type="text" id="cvContact" placeholder="+91 XXXXX XXXXX | email@example.com" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="cvFile">Select Resume File for Reference (PDF / DOC — filename recorded)</label>
-          <input type="file" id="cvFile" accept=".pdf,.doc,.docx" />
-        </div>
-        <button class="btn btn-primary" type="submit" style="width: 100%;">
-          Save & Publish Technician CV to Cloud
-        </button>
-        <div class="status-msg" id="cvMsg"></div>
-      </form>
-    </div>
-
-    <div class="cards-grid" id="cvsList"></div>
-  </section>
-
-</main>
-
-<footer>
-  <strong>✈ AeroTech Jobs — Aircraft Technician Career, Vacancy & Aviation Ads Portal</strong>
-  <p>Helping Aircraft Maintenance Technicians connect directly with Airlines & MROs. Cloud-powered vacancies, promotions, and CV profiles.</p>
-</footer>
-
-<!-- FIREBASE MODULE SCRIPT -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  deleteDoc,
-  doc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-  
-  const firebaseConfig = {
-    apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
-    authDomain: "aerotech-jobs-db847.firebaseapp.com",
-    projectId: "aerotech-jobs-db847",
-    storageBucket: "aerotech-jobs-db847.firebasestorage.app",
-    messagingSenderId: "70254758496",
-    appId: "1:70254758496:web:17ac22c87a753d6cac9105",
-    measurementId: "G-HTHLN0CN05"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  let currentUser = null;
-  let cachedJobs = [];
-  let cachedAds = [];
-  let cachedCVs = [];
-  let selectedCategory = "ALL";
-
-  const sampleJobs = [
-    {
-      company: "AeroLine Engineering Services",
-      title: "Aircraft Maintenance Technician (Line Maint)",
-      category: "Line Maintenance",
-      displayOption: "Featured Vacancy",
-      location: "New Delhi (IGI Airport)",
-      details: "DGCA CAR-147 AME Diploma. Line maintenance experience on B787 / B777 / A320. Contact: hr@aeroline-mro.example | +91 11-2560-XXXX",
-      ownerEmail: "Verified Employer"
-    },
-    {
-      company: "BlueWing MRO Hangars",
-      title: "Base Maintenance Technician (Check A / C)",
-      category: "Base / Hangar",
-      displayOption: "Urgent Hiring",
-      location: "Hyderabad / Bengaluru",
-      details: "Airframe & Engine technician with 2+ years hangar experience and valid EWIS/FTS. Contact: recruitment@bluewingmro.example",
-      ownerEmail: "Verified Employer"
-    }
-  ];
-
-  const sampleAds = [
-    {
-      brand: "SkyLine MRO & Line Maintenance",
-      headline: "Walk-In Recruitment Drive — B1.1 & B2 Technicians",
-      placement: "Hiring Spotlight",
-      imageUrl: "",
-      description: "Hiring B1.1 & B2 Aircraft Technicians (Boeing 737 / 787 & Airbus A320 fleets). Immediate joining. Email CVs to careers@skylinemro.example.",
-      ownerEmail: "Sponsored"
-    }
-  ];
-
-  function escapeHTML(str) {
-    if (!str) return "";
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  function showStatus(el, message, isError = false) {
-    el.textContent = message;
-    el.className = isError ? "status-msg status-error" : "status-msg status-success";
-  }
-
-  const authStatusBar = document.getElementById("authStatusBar");
-  const authMsg = document.getElementById("authMsg");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const headerAuthBtn = document.getElementById("headerAuthBtn");
-
-  onAuthStateChanged(auth, (user) => {
-    currentUser = user;
-    if (user) {
-      authStatusBar.textContent = `Logged in: ${user.email}`;
-      logoutBtn.style.display = "inline-block";
-      headerAuthBtn.textContent = "Account";
-    } else {
-      authStatusBar.textContent = "Not logged in";
-      logoutBtn.style.display = "none";
-      headerAuthBtn.textContent = "Login / Sign Up";
-    }
-  });
-
-  document.getElementById("signupBtn").addEventListener("click", async () => {
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const role = document.getElementById("accountRole").value;
-    if (!email || password.length < 6) {
-      showStatus(authMsg, "Please enter a valid email and a password of at least 6 characters.", true);
-      return;
-    }
-    try {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      await addDoc(collection(db, "users"), {
-        uid: cred.user.uid,
-        email: cred.user.email,
-        role,
-        createdAt: serverTimestamp()
-      });
-      showStatus(authMsg, `Account created for ${cred.user.email} (${role}).`);
-    } catch (err) {
-      showStatus(authMsg, `Sign up error: ${err.message}`, true);
-    }
-  });
-
-  document.getElementById("loginBtn").addEventListener("click", async () => {
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    if (!email || !password) {
-      showStatus(authMsg, "Please enter both email and password.", true);
-      return;
-    }
-    try {
-      const cred = await signInWithEmailAndPassword(auth, email, password);
-      showStatus(authMsg, `Logged in as ${cred.user.email}.`);
-    } catch (err) {
-      showStatus(authMsg, `Login error: ${err.message}`, true);
-    }
-  });
-
-  logoutBtn.addEventListener("click", async () => {
-    await signOut(auth);
-    showStatus(authMsg, "Logged out successfully.");
-  });
-
-  document.getElementById("jobForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const jobMsg = document.getElementById("jobMsg");
-    try {
-      await addDoc(collection(db, "job_requests"), {
-        company: document.getElementById("jobCompany").value.trim(),
-        title: document.getElementById("jobTitle").value.trim(),
-        location: document.getElementById("jobLocation").value.trim(),
-        category: document.getElementById("jobCategory").value,
-        displayOption: document.getElementById("jobDisplayOption").value,
-        details: document.getElementById("jobDetails").value.trim(),
-        ownerEmail: currentUser ? currentUser.email : "Guest / Direct Employer",
-        ownerUid: currentUser ? currentUser.uid : null,
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      showStatus(jobMsg, "Job vacancy published to cloud! Technicians can view your contact details above.");
-      loadAllData();
-    } catch (err) {
-      showStatus(jobMsg, `Error saving vacancy: ${err.message}`, true);
-    }
-  });
-
-  document.getElementById("adForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const adMsg = document.getElementById("adMsg");
-    try {
-      await addDoc(collection(db, "ads_promotions"), {
-        brand: document.getElementById("adBrand").value.trim(),
-        headline: document.getElementById("adHeadline").value.trim(),
-        placement: document.getElementById("adPlacement").value,
-        imageUrl: document.getElementById("adImageUrl").value.trim(),
-        description: document.getElementById("adDescription").value.trim(),
-        ownerEmail: currentUser ? currentUser.email : "Guest / Advertiser",
-        ownerUid: currentUser ? currentUser.uid : null,
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      showStatus(adMsg, "Ad / promotion published to cloud!");
-      loadAllData();
-    } catch (err) {
-      showStatus(adMsg, `Error saving ad: ${err.message}`, true);
-    }
-  });
-
-  document.getElementById("cvForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const cvMsg = document.getElementById("cvMsg");
-    const fileInput = document.getElementById("cvFile");
-    const attachedFileName = fileInput.files.length > 0 ? fileInput.files[0].name : "";
-
-    try {
-      await addDoc(collection(db, "technician_cvs"), {
-        name: document.getElementById("cvName").value.trim(),
-        trade: document.getElementById("cvTrade").value,
-        experience: document.getElementById("cvExp").value.trim(),
-        contact: document.getElementById("cvContact").value.trim(),
-        fileName: attachedFileName,
-        ownerEmail: currentUser ? currentUser.email : "Direct Technician Submission",
-        ownerUid: currentUser ? currentUser.uid : null,
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      showStatus(cvMsg, "Technician CV profile saved to cloud! Hiring companies can now view your profile below.");
-      loadAllData();
-    } catch (err) {
-      showStatus(cvMsg, `Error saving CV: ${err.message}`, true);
-    }
-  });
-
-  document.querySelectorAll("#categoryPills .filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#categoryPills .filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedCategory = btn.getAttribute("data-cat");
-      renderJobs();
-    });
-  });
-
-  document.getElementById("jobDisplayFilter").addEventListener("change", renderJobs);
-  document.getElementById("adFilter").addEventListener("change", renderAds);
-
-  function renderJobs() {
-    const jobsList = document.getElementById("jobsList");
-    const jobCountLabel = document.getElementById("jobCountLabel");
-    const selectedOption = document.getElementById("jobDisplayFilter").value;
-    jobsList.innerHTML = "";
-
-    const sourceJobs = cachedJobs.length > 0 ? cachedJobs : sampleJobs;
-
-    const filtered = sourceJobs.filter((j) => {
-      const matchCat = selectedCategory === "ALL" || (j.category || "") === selectedCategory;
-      const matchOpt = selectedOption === "ALL" || (j.displayOption || "Standard Vacancy") === selectedOption;
-      return matchCat && matchOpt;
-    });
-
-    jobCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "Vacancy" : "Vacancies"}`;
-
-    if (filtered.length === 0) {
-      jobsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No vacancies match the selected filter.</div>`;
-      return;
-    }
-
-    filtered.forEach((j) => {
-      const optionLabel = j.displayOption || "Standard Vacancy";
-      const card = document.createElement("div");
-      card.className = "card";
-      if (optionLabel === "Urgent Hiring") card.classList.add("urgent-card");
-      if (optionLabel === "Featured Vacancy") card.classList.add("featured-card");
-
-      const optBadgeClass =        optionLabel === "Urgent Hiring" ? "tag tag-urgent" :
-        optionLabel === "Featured Vacancy" ? "tag tag-featured" : "tag";
-
-      card.innerHTML = `
-        <div>
-          <div class="card-top">
-            <span class="company-name">${escapeHTML(j.company)}</span>
-            <div>
-              <span class="${optBadgeClass}">${escapeHTML(optionLabel)}</span>
-              ${j.category ? `<span class="tag">${escapeHTML(j.category)}</span>` : ""}
+      <div class="panel" style="margin-bottom: 1.8rem;">
+        <h3>Submit Technician CV Profile</h3>
+        <p class="subtitle">Publish your qualifications, aircraft fleet experience, and contact details to the cloud for aviation recruiters.</p>
+        <form id="cvForm">
+          <div class="grid-2" style="gap: 1rem;">
+            <div class="form-group">
+              <label for="cvName">Full Name *</label>
+              <input type="text" id="cvName" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="cvTrade">Trade / Qualification *</label>
+              <select id="cvTrade">
+                <option value="Aircraft Technician (B1.1 Airframe & Engine)">Aircraft Technician (B1.1 Airframe & Engine)</option>
+                <option value="Avionics Technician (B2)">Avionics Technician (B2)</option>
+                <option value="CAR-147 AME Diploma Holder">CAR-147 AME Diploma Holder</option>
+                <option value="Sheet Metal / Structures Technician">Sheet Metal / Structures Technician</option>
+                <option value="Junior Technician / AME Trainee">Junior Technician / AME Trainee</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cvExp">Aircraft Fleet Experience & Location *</label>
+              <input type="text" id="cvExp" placeholder="e.g. 2 Yrs Widebody Line Maint (B787 / B777) - Delhi" required />
+            </div>
+            <div class="form-group">
+              <label for="cvContact">Direct Phone / Email / CV Drive Link *</label>
+              <input type="text" id="cvContact" placeholder="+91 XXXXX XXXXX | email@example.com" required />
             </div>
           </div>
-          <h3 class="job-title">${escapeHTML(j.title)}</h3>
-          <div class="job-details">
-            <p><strong>Location:</strong> ${escapeHTML(j.location)}</p>
-            <p>${escapeHTML(j.details)}</p>
+          <div class="form-group">
+            <label for="cvFile">Select Resume File for Reference (PDF / DOC — filename recorded)</label>
+            <input type="file" id="cvFile" accept=".pdf,.doc,.docx" />
           </div>
-        </div>
-        <div class="contact-box">
-          <strong>Posted By:</strong> <span style="color: var(--sky-dark); font-weight: 600;">${escapeHTML(j.ownerEmail || "Employer")}</span>
-        </div>
-      `;
-      jobsList.appendChild(card);
-    });
-  }
+          <button class="btn btn-primary" id="cvSubmitBtn" type="submit" style="width: 100%;">
+            Save & Publish Technician CV to Cloud
+          </button>
+          <div class="status-msg" id="cvMsg"></div>
+        </form>
+      </div>
 
-  function renderAds() {
-    const adsList = document.getElementById("adsList");
-    const selectedOption = document.getElementById("adFilter").value;
-    adsList.innerHTML = "";
+      <div class="cards-grid" id="cvsList"></div>
+    </section>
 
-    const sourceAds = cachedAds.length > 0 ? cachedAds : sampleAds;
+  </main>
 
-    const filtered = sourceAds.filter((a) => {
-      if (selectedOption === "ALL") return true;
-      return (a.placement || "Featured Ad") === selectedOption;
-    });
+  <footer>
+    <strong>✈ AeroTech Jobs — Aircraft Technician Career, Vacancy & Aviation Ads Portal</strong>
+    <p>Helping Aircraft Maintenance Technicians connect directly with Airlines & MROs. Cloud-powered vacancies, promotions, and CV profiles.</p>
+  </footer>
 
-    if (filtered.length === 0) {
-      adsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No ads match this placement filter.</div>`;
-      return;
+  <!-- FIREBASE MODULE SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
+      authDomain: "aerotech-jobs-db847.firebaseapp.com",
+      projectId: "aerotech-jobs-db847",
+      storageBucket: "aerotech-jobs-db847.firebasestorage.app",
+      messagingSenderId: "70254758496",
+      appId: "1:70254758496:web:17ac22c87a753d6cac9105",
+      measurementId: "G-HTHLN0CN05"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let cachedJobs = [];
+    let cachedAds = [];
+    let cachedCVs = [];
+    let selectedCategory = "ALL";
+
+    const sampleJobs = [
+      {
+        company: "AeroLine Engineering Services",
+        title: "Aircraft Maintenance Technician (Line Maint)",
+        category: "Line Maintenance",
+        displayOption: "Featured Vacancy",
+        location: "New Delhi (IGI Airport)",
+        details: "DGCA CAR-147 AME Diploma. Line maintenance experience on B787 / B777 / A320. Contact: hr@aeroline-mro.example | +91 11-2560-XXXX",
+        ownerEmail: "Verified Employer"
+      },
+      {
+        company: "BlueWing MRO Hangars",
+        title: "Base Maintenance Technician (Check A / C)",
+        category: "Base / Hangar",
+        displayOption: "Urgent Hiring",
+        location: "Hyderabad / Bengaluru",
+        details: "Airframe & Engine technician with 2+ years hangar experience and valid EWIS/FTS. Contact: recruitment@bluewingmro.example",
+        ownerEmail: "Verified Employer"
+      }
+    ];
+
+    const sampleAds = [
+      {
+        brand: "SkyLine MRO & Line Maintenance",
+        headline: "Walk-In Recruitment Drive — B1.1 & B2 Technicians",
+        placement: "Hiring Spotlight",
+        imageUrl: "",
+        description: "Hiring B1.1 & B2 Aircraft Technicians (Boeing 737 / 787 & Airbus A320 fleets). Immediate joining. Email CVs to careers@skylinemro.example.",
+        ownerEmail: "Sponsored"
+      }
+    ];
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    filtered.forEach((a) => {
-      const div = document.createElement("div");
-      div.className = "ad-card";
-      const placementLabel = a.placement || "Featured Ad";
-      const safeImg = a.imageUrl && a.imageUrl.startsWith("http")
-        ? `<img src="${escapeHTML(a.imageUrl)}" alt="${escapeHTML(a.brand)}" onerror="this.style.display='none'" />`
-        : "";
-
-      div.innerHTML = `
-        <div>
-          ${safeImg}
-          <span class="ad-badge">${escapeHTML(placementLabel)}</span>
-          <strong style="display:block; color: var(--gold-text); text-transform: uppercase; font-size: 0.88rem;">${escapeHTML(a.brand)}</strong>
-          <h3 style="color: var(--text-dark); margin: 0.25rem 0 0.5rem;">${escapeHTML(a.headline)}</h3>
-          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.85rem;">${escapeHTML(a.description)}</p>
-        </div>
-        <div>
-          <span class="tag" style="background: #fef3c7; color: var(--gold-text);">Posted by: ${escapeHTML(a.ownerEmail || "Advertiser")}</span>
-        </div>
-      `;
-      adsList.appendChild(div);
-    });
-  }
-
-  function renderCVs() {
-    const cvsList = document.getElementById("cvsList");
-    const cvCountLabel = document.getElementById("cvCountLabel");
-    cvsList.innerHTML = "";
-
-    cvCountLabel.textContent = `${cachedCVs.length} Cloud ${cachedCVs.length === 1 ? "Profile" : "Profiles"} Available`;
-
-    if (cachedCVs.length === 0) {
-      cvsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No technician CVs submitted yet. Be the first to publish your profile above!</div>`;
-      return;
+    function showStatus(el, message, type = "success") {
+      if (!el) return;
+      el.textContent = message;
+      if (type === "error") {
+        el.className = "status-msg status-error";
+      } else if (type === "info") {
+        el.className = "status-msg status-info";
+      } else {
+        el.className = "status-msg status-success";
+      }
+      el.style.display = "block";
     }
 
-    cachedCVs.forEach((c) => {
-      const div = document.createElement("div");
-      div.className = "cv-card";
-      div.innerHTML = `
-        <strong style="color: var(--sky-dark); font-size: 1.08rem;">${escapeHTML(c.name)}</strong>
-        <div style="font-size: 0.86rem; font-weight: 700; color: var(--sky-primary); margin: 3px 0;">${escapeHTML(c.trade)}</div>
-        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px;">${escapeHTML(c.experience)}</div>
-        ${c.contact ? `<div style="font-size: 0.86rem; margin-bottom: 6px;"><strong>Contact:</strong> ${escapeHTML(c.contact)}</div>` : ""}
-        ${c.fileName ? `<div style="font-size: 0.82rem; color: var(--sky-dark); margin-bottom: 6px;">📎 Resume Attached: ${escapeHTML(c.fileName)}</div>` : ""}
-        <span class="tag">Account: ${escapeHTML(c.ownerEmail || "Technician")}</span>
-      `;
-      cvsList.appendChild(div);
-    });
-  }
-
-  function sortByNewest(items) {
-    return items.sort((a, b) => {
-      const tA = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
-      const tB = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
-      return tB - tA;
-    });
-  }
-
-  async function loadAllData() {
-    try {
-      const [jobsSnap, adsSnap, cvsSnap] = await Promise.all([
-        getDocs(collection(db, "job_requests")),
-        getDocs(collection(db, "ads_promotions")),
-        getDocs(collection(db, "technician_cvs"))
-      ]);
-
-      cachedJobs = sortByNewest(jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
-      cachedAds = sortByNewest(adsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
-      cachedCVs = sortByNewest(cvsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
-
-      renderJobs();
-      renderAds();
-      renderCVs();
-    } catch (err) {
-      console.error("Error loading Firestore data:", err);
-      renderJobs();
-      renderAds();
-      renderCVs();
-    }
-  }
-
-  async function deleteItem(collectionName, docId) {
-    if (!confirm("Are you sure you want to delete this entry?")) return;
-    try {
-      await deleteDoc(doc(db, collectionName, docId));
-      loadAllData();
-    } catch (err) {
-      alert(`Delete failed: ${err.message}`);
-    }
-  }
-
-  function renderJobs() {
-    const jobsList = document.getElementById("jobsList");
-    const jobCountLabel = document.getElementById("jobCountLabel");
-    const selectedOption = document.getElementById("jobDisplayFilter").value;
-    jobsList.innerHTML = "";
-
-    const sourceJobs = cachedJobs.length > 0 ? cachedJobs : sampleJobs;
-
-    const filtered = sourceJobs.filter((j) => {
-      const matchCat = selectedCategory === "ALL" || (j.category || "") === selectedCategory;
-      const matchOpt = selectedOption === "ALL" || (j.displayOption || "Standard Vacancy") === selectedOption;
-      return matchCat && matchOpt;
-    });
-
-    jobCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "Vacancy" : "Vacancies"}`;
-
-    if (filtered.length === 0) {
-      jobsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No vacancies match the selected filter.</div>`;
-      return;
+    function formatFirebaseError(err) {
+      const code = err && err.code ? err.code : "";
+      switch (code) {
+        case "auth/invalid-email":
+          return "Invalid email address format. Please check your email.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "Incorrect email or password. If you are new, click 'Create New Account'.";
+        case "auth/email-already-in-use":
+          return "This email is already registered. Please click 'Login' instead.";
+        case "auth/weak-password":
+          return "Password is too weak. Please enter at least 6 characters.";
+        case "auth/network-request-failed":
+          return "Network error. Please check your internet connection and try again.";
+        case "auth/unauthorized-domain":
+          return "Domain not authorized in Firebase Authentication settings.";
+        case "permission-denied":
+          return "Firestore permission denied. Check your Firestore Security Rules in Firebase Console.";
+        default:
+          return err && err.message ? err.message : "An unexpected error occurred.";
+      }
     }
 
-    filtered.forEach((j) => {
-      const optionLabel = j.displayOption || "Standard Vacancy";
-      const card = document.createElement("div");
-      card.className = "card";
-      if (optionLabel === "Urgent Hiring") card.classList.add("urgent-card");
-      if (optionLabel === "Featured Vacancy") card.classList.add("featured-card");
+    const authStatusBar = document.getElementById("authStatusBar");
+    const authMsg = document.getElementById("authMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const headerAuthBtn = document.getElementById("headerAuthBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
 
-      const optBadgeClass =
-        optionLabel === "Urgent Hiring" ? "tag tag-urgent" :
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        authStatusBar.textContent = `Logged in: ${user.email}`;
+        logoutBtn.style.display = "inline-block";
+        headerAuthBtn.textContent = "Account";
+      } else {
+        authStatusBar.textContent = "Not logged in";
+        logoutBtn.style.display = "none";
+        headerAuthBtn.textContent = "Login / Sign Up";
+      }
+    });
+
+    signupBtn.addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const role = document.getElementById("accountRole").value;
+
+      if (!email) {
+        showStatus(authMsg, "Please enter your email address.", "error");
+        return;
+      }
+      if (password.length < 6) {
+        showStatus(authMsg, "Password must be at least 6 characters long.", "error");
+        return;
+      }
+
+      signupBtn.disabled = true;
+      loginBtn.disabled = true;
+      showStatus(authMsg, "Creating account...", "info");
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        try {
+          await addDoc(collection(db, "users"), {
+            uid: cred.user.uid,
+            email: cred.user.email,
+            role,
+            createdAt: serverTimestamp()
+          });
+        } catch (profileErr) {
+          console.warn("User profile write skipped:", profileErr);
+        }
+        showStatus(authMsg, `Account created and logged in as ${cred.user.email} (${role}).`, "success");
+      } catch (err) {
+        showStatus(authMsg, `Sign up failed: ${formatFirebaseError(err)}`, "error");
+      } finally {
+        signupBtn.disabled = false;
+        loginBtn.disabled = false;
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      if (!email || !password) {
+        showStatus(authMsg, "Please enter both email address and password.", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      signupBtn.disabled = true;
+      showStatus(authMsg, "Logging in...", "info");
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        showStatus(authMsg, `Logged in successfully as ${cred.user.email}.`, "success");
+      } catch (err) {
+        showStatus(authMsg, `Login failed: ${formatFirebaseError(err)}`, "error");
+      } finally {
+        loginBtn.disabled = false;
+        signupBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        showStatus(authMsg, "Logged out successfully.", "success");
+      } catch (err) {
+        showStatus(authMsg, `Logout failed: ${formatFirebaseError(err)}`, "error");
+      }
+    });
+
+    // POST JOB VACANCY
+    document.getElementById("jobForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const jobMsg = document.getElementById("jobMsg");
+      const jobSubmitBtn = document.getElementById("jobSubmitBtn");
+
+      jobSubmitBtn.disabled = true;
+      showStatus(jobMsg, "Publishing job vacancy to cloud...", "info");
+
+      try {
+        await addDoc(collection(db, "job_requests"), {
+          company: document.getElementById("jobCompany").value.trim(),
+          title: document.getElementById("jobTitle").value.trim(),
+          location: document.getElementById("jobLocation").value.trim(),
+          category: document.getElementById("jobCategory").value,
+          displayOption: document.getElementById("jobDisplayOption").value,
+          details: document.getElementById("jobDetails").value.trim(),
+          ownerEmail: currentUser ? currentUser.email : "Guest / Direct Employer",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showStatus(jobMsg, "Job vacancy published to cloud! Technicians can view your contact details above.", "success");
+        await loadAllData();
+      } catch (err) {
+        showStatus(jobMsg, `Error saving vacancy: ${formatFirebaseError(err)}`, "error");
+      } finally {
+        jobSubmitBtn.disabled = false;
+      }
+    });
+
+    // POST AD / PROMOTION
+    document.getElementById("adForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const adMsg = document.getElementById("adMsg");
+      const adSubmitBtn = document.getElementById("adSubmitBtn");
+
+      adSubmitBtn.disabled = true;
+      showStatus(adMsg, "Publishing ad to cloud...", "info");
+
+      try {
+        await addDoc(collection(db, "ads_promotions"), {
+          brand: document.getElementById("adBrand").value.trim(),
+          headline: document.getElementById("adHeadline").value.trim(),
+          placement: document.getElementById("adPlacement").value,
+          imageUrl: document.getElementById("adImageUrl").value.trim(),
+          description: document.getElementById("adDescription").value.trim(),
+          ownerEmail: currentUser ? currentUser.email : "Guest / Advertiser",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showStatus(adMsg, "Ad / promotion published to cloud!", "success");
+        await loadAllData();
+      } catch (err) {
+        showStatus(adMsg, `Error saving ad: ${formatFirebaseError(err)}`, "error");
+      } finally {
+        adSubmitBtn.disabled = false;
+      }
+    });
+
+    // SUBMIT TECHNICIAN CV
+    document.getElementById("cvForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cvMsg = document.getElementById("cvMsg");
+      const cvSubmitBtn = document.getElementById("cvSubmitBtn");
+      const fileInput = document.getElementById("cvFile");
+      const attachedFileName = fileInput.files.length > 0 ? fileInput.files[0].name : "";
+
+      cvSubmitBtn.disabled = true;
+      showStatus(cvMsg, "Saving technician CV to cloud...", "info");
+
+      try {
+        await addDoc(collection(db, "technician_cvs"), {
+          name: document.getElementById("cvName").value.trim(),
+          trade: document.getElementById("cvTrade").value,
+          experience: document.getElementById("cvExp").value.trim(),
+          contact: document.getElementById("cvContact").value.trim(),
+          fileName: attachedFileName,
+          ownerEmail: currentUser ? currentUser.email : "Direct Technician Submission",
+          ownerUid: currentUser ? currentUser.uid : null,
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showStatus(cvMsg, "Technician CV profile saved to cloud! Hiring companies can now view your profile below.", "success");
+        await loadAllData();
+      } catch (err) {
+        showStatus(cvMsg, `Error saving CV: ${formatFirebaseError(err)}`, "error");
+      } finally {
+        cvSubmitBtn.disabled = false;
+      }
+    });
+
+    // FILTERS
+    document.querySelectorAll("#categoryPills .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryPills .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.getAttribute("data-cat");
+        renderJobs();
+      });
+    });
+
+    document.getElementById("jobDisplayFilter").addEventListener("change", renderJobs);
+    document.getElementById("adFilter").addEventListener("change", renderAds);
+
+    async function deleteItem(collectionName, docId) {
+      if (!confirm("Are you sure you want to delete this entry?")) return;
+      try {
+        await deleteDoc(doc(db, collectionName, docId));
+        await loadAllData();
+      } catch (err) {
+        alert(`Delete failed: ${formatFirebaseError(err)}`);
+      }
+    }
+
+    function renderJobs() {
+      const jobsList = document.getElementById("jobsList");
+      const jobCountLabel = document.getElementById("jobCountLabel");
+      const selectedOption = document.getElementById("jobDisplayFilter").value;
+      jobsList.innerHTML = "";
+
+      const sourceJobs = cachedJobs.length > 0 ? cachedJobs : sampleJobs;
+
+      const filtered = sourceJobs.filter((j) => {
+        const matchCat = selectedCategory === "ALL" || (j.category || "") === selectedCategory;
+        const matchOpt = selectedOption === "ALL" || (j.displayOption || "Standard Vacancy") === selectedOption;
+        return matchCat && matchOpt;
+      });
+
+      jobCountLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "Vacancy" : "Vacancies"}`;
+
+      if (filtered.length === 0) {
+        jobsList.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">No vacancies match the selected filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((j) => {
+        const optionLabel = j.displayOption || "Standard Vacancy";
+        const card = document.createElement("div");
+        card.className = "card";
+        if (optionLabel === "Urgent Hiring") card.classList.add("urgent-card");
+        if (optionLabel === "Featured Vacancy") card.classList.add("featured-card");
+
+        const optBadgeClass =        optionLabel === "Urgent Hiring" ? "tag tag-urgent" :
         optionLabel === "Featured Vacancy" ? "tag tag-featured" : "tag";
 
       card.innerHTML = `
@@ -1357,9 +1287,42 @@ import {
     });
   }
 
+  function sortByNewest(items) {
+    return items.sort((a, b) => {
+      const tA = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+      const tB = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+      return tB - tA;
+    });
+  }
+
+  async function loadAllData() {
+    try {
+      const [jobsSnap, adsSnap, cvsSnap] = await Promise.all([
+        getDocs(collection(db, "job_requests")),
+        getDocs(collection(db, "ads_promotions")),
+        getDocs(collection(db, "technician_cvs"))
+      ]);
+
+      cachedJobs = sortByNewest(jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      cachedAds = sortByNewest(adsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+      cachedCVs = sortByNewest(cvsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+
+      renderJobs();
+      renderAds();
+      renderCVs();
+    } catch (err) {
+      console.error("Error loading Firestore data:", err);
+      renderJobs();
+      renderAds();
+      renderCVs();
+    }
+  }
+
   loadAllData();
 </script>
 
 </body>
 </html>
- 
+
+        
+              
