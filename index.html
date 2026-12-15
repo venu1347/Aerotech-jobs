@@ -816,7 +816,24 @@
     getDocs,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+  
   const firebaseConfig = {
     apiKey: "AIzaSyDGTC9Ku2IpbbTUXG6pvur_JG03a9sLLv0",
     authDomain: "aerotech-jobs-db847.firebaseapp.com",
@@ -1339,23 +1356,6 @@
       cvsList.appendChild(div);
     });
   }
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  deleteDoc,
-  doc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
   loadAllData();
 </script>
